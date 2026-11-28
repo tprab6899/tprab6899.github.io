@@ -1244,6 +1244,12 @@ button{font-family:inherit}
       </div>
     <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 12px">
       <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2)">{{ldIntro}}</p>
+      <section aria-labelledby="ffi-card-h" style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <h2 id="ffi-card-h" style="margin: 0; font-size: 17px; font-weight: 800">{{ffiCardH}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink2)">{{ffiCardP}}</p>
+        <sc-if value="{{ffiCardSubOn}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 12px; color: var(--muted)">{{ffiCardSub}}</p></sc-if>
+        <button type="button" onClick="{{ffiStart}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{ffiStartText}}</button>
+        </section>
       <section aria-labelledby="ds-h" style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
         <h2 id="ds-h" style="margin: 0; font-size: 17px; font-weight: 800">{{dsH}}</h2>
         <p style="margin: 0; font-size: 13px; color: var(--muted)">{{dsSub}}</p>
@@ -1317,6 +1323,9 @@ button{font-family:inherit}
             </sc-if>
           </sc-if>
         <button type="button" onClick="{{alSave}}" style="min-height: 44px; border-radius: 14px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{alSaveText}}</button>
+        <sc-if value="{{alSpikeOn}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="padding: 10px 12px; border-radius: 12px; border: 1px solid var(--warnline); background: var(--warnbg); color: var(--ink); font-size: 13px; line-height: 1.45"><strong style="display: block; margin-bottom: 2px">⚠ {{alSpikeH}}</strong>{{alSpikeText}}</div>
+          </sc-if>
         <sc-if value="{{alHasList}}" hint-placeholder-val="{{ false }}">
           <p style="margin: 4px 0 0; font-size: 13px; font-weight: 700">{{alWeek}}</p>
           <sc-for list="{{alList}}" as="al" hint-placeholder-count="3">
@@ -1356,6 +1365,40 @@ button{font-family:inherit}
             </sc-for>
           </sc-if>
         </section>
+      </div>
+    </sc-if>
+  <sc-if value="{{onFfi}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px 12px 6px">
+      <button type="button" aria-label="{{t.goBack}}" onClick="{{ffiBack}}" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--chip); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+      <h1 style="margin: 0; font-size: 20px; font-weight: 800">{{ffiTitle}}</h1>
+      </div>
+    <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2)">{{ffiIntro}}</p>
+      <sc-for list="{{ffiRows}}" as="fq" hint-placeholder-count="3">
+        <sc-if value="{{fq.headOn}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 2px">
+            <h2 style="margin: 0; font-size: 18px; font-weight: 800">{{fq.head}}</h2>
+            <p style="margin: 0; font-size: 14px; color: var(--ink2)">{{fq.headQ}}</p>
+            <p style="margin: 0; font-size: 12px; color: var(--muted)">{{fq.headScale}}</p>
+            </div>
+          </sc-if>
+        <section aria-labelledby="{{fq.id}}" style="background: var(--card); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+          <p id="{{fq.id}}" style="margin: 0; font-size: 15px; font-weight: 800">{{fq.q}}</p>
+          <div role="group" aria-labelledby="{{fq.id}}" style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px">
+            <sc-for list="{{fq.nums}}" as="fn" hint-placeholder-count="11">
+              <button type="button" aria-label="{{fn.label}}" aria-pressed="{{fn.pressed}}" onClick="{{fn.pick}}" style="min-height: 40px; padding: 0; border: 0; border-radius: 9px; background: {{fn.bg}}; color: {{fn.fg}}; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{fn.n}}</button>
+              </sc-for>
+            </div>
+          <button type="button" aria-pressed="{{fq.naPressed}}" onClick="{{fq.naPick}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: {{fq.naBg}}; color: {{fq.naFg}}; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{fq.naLabel}}</button>
+          </section>
+        </sc-for>
+      <p style="margin: 4px 0 0; font-size: 12px; color: var(--muted)">{{ffiNote}}</p>
+      </div>
+    <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 10px 16px 16px; border-top: 1px solid var(--line2)">
+      <p style="margin: 0; font-size: 13px; color: var(--muted); text-align: center">{{ffiProgress}}</p>
+      <button type="button" onClick="{{ffiSave}}" style="min-height: 52px; border: 0; border-radius: 16px; background: {{ffiSaveBg}}; color: {{ffiSaveFg}}; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{ffiSaveText}}</button>
       </div>
     </sc-if>
   <sc-if value="{{onCPlan}}" hint-placeholder-val="{{ false }}">
@@ -3333,6 +3376,44 @@ SAMPLE_DIARY.push(
 );
 const TREATMENTS = ['Ice', 'Heat', 'Ibuprofen (Advil)', 'Acetaminophen (Tylenol)', 'Physio visit', 'Massage', 'Stretching', 'Brace or support', 'Other'];
 const HELPED = [['yes', 'Helped'], ['little', 'Helped a little'], ['no', 'Did not help']];
+// Foot Function Index (Budiman-Mak, Conrad and Roach, 1991; public domain). 23 items scored 0-10 over the past week.
+// Subscale score = sum of answered items / (10 x items answered) x 100; the total uses every answered item. Lower is better.
+// Items that do not apply (for example orthotics) are left out of the score. The French wording is PainMap's own, not a validated translation.
+const FFI_GROUPS = [
+  ['pain', 'Pain', 'Douleur', 'How bad was your foot pain in the past week…', 'Quelle était l’intensité de votre douleur au pied la semaine dernière…', '0 = no pain · 10 = worst pain imaginable', '0 = aucune douleur · 10 = pire douleur imaginable'],
+  ['dis', 'Difficulty', 'Difficulté', 'How much difficulty did you have in the past week…', 'Quelle difficulté avez-vous eue la semaine dernière…', '0 = no difficulty · 10 = so hard you could not do it', '0 = aucune difficulté · 10 = si difficile que c’était impossible'],
+  ['act', 'Activity', 'Activité', 'In the past week, because of your feet, how much of the time did you…', 'La semaine dernière, à cause de vos pieds, combien de temps avez-vous…', '0 = none of the time · 10 = all of the time', '0 = jamais · 10 = tout le temps']
+];
+const FFI_ITEMS = [
+  ['p1', 'pain', 'At its worst?', 'Au pire moment ?'],
+  ['p2', 'pain', 'Before you got up in the morning?', 'Avant de vous lever le matin ?'],
+  ['p3', 'pain', 'When you walked barefoot?', 'En marchant pieds nus ?'],
+  ['p4', 'pain', 'When you stood barefoot?', 'Debout pieds nus ?'],
+  ['p5', 'pain', 'When you walked wearing shoes?', 'En marchant avec des chaussures ?'],
+  ['p6', 'pain', 'When you stood wearing shoes?', 'Debout avec des chaussures ?'],
+  ['p7', 'pain', 'When you walked wearing orthotics?', 'En marchant avec des orthèses ?'],
+  ['p8', 'pain', 'When you stood wearing orthotics?', 'Debout avec des orthèses ?'],
+  ['p9', 'pain', 'At the end of the day?', 'À la fin de la journée ?'],
+  ['d1', 'dis', 'Walking in the house?', 'Pour marcher dans la maison ?'],
+  ['d2', 'dis', 'Walking outside?', 'Pour marcher dehors ?'],
+  ['d3', 'dis', 'Walking four blocks?', 'Pour marcher quatre coins de rue ?'],
+  ['d4', 'dis', 'Climbing stairs?', 'Pour monter les escaliers ?'],
+  ['d5', 'dis', 'Going down stairs?', 'Pour descendre les escaliers ?'],
+  ['d6', 'dis', 'Standing on tiptoe?', 'Pour vous tenir sur la pointe des pieds ?'],
+  ['d7', 'dis', 'Getting up from a chair?', 'Pour vous lever d’une chaise ?'],
+  ['d8', 'dis', 'Climbing curbs?', 'Pour monter sur un trottoir ?'],
+  ['d9', 'dis', 'Walking fast or running?', 'Pour marcher vite ou courir ?'],
+  ['a1', 'act', 'Use a cane, walker or crutches indoors?', 'Utilisé une canne, une marchette ou des béquilles à l’intérieur ?'],
+  ['a2', 'act', 'Use a cane, walker or crutches outdoors?', 'Utilisé une canne, une marchette ou des béquilles à l’extérieur ?'],
+  ['a3', 'act', 'Stay inside all day?', 'Passé toute la journée à l’intérieur ?'],
+  ['a4', 'act', 'Stay in bed all day?', 'Passé toute la journée au lit ?'],
+  ['a5', 'act', 'Limit your activities?', 'Limité vos activités ?']
+];
+function ffiScore(ans) {
+  const part = (g) => { const xs = FFI_ITEMS.filter((it) => it[1] === g && typeof ans[it[0]] === 'number').map((it) => ans[it[0]]); return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / (10 * xs.length) * 100) : null; };
+  const all = FFI_ITEMS.filter((it) => typeof ans[it[0]] === 'number').map((it) => ans[it[0]]);
+  return { pain: part('pain'), dis: part('dis'), act: part('act'), total: all.length ? Math.round(all.reduce((a, b) => a + b, 0) / (10 * all.length) * 100) : null, n: all.length };
+}
 const RELIEF = [['15', 'About 15 min', 15], ['30', 'About 30 min', 30], ['60', 'About 1 hour', 60], ['120', 'A couple of hours', 120], ['240', 'Half a day', 240], ['day', 'Most of the day', 480]];
 const reliefOf = (id) => RELIEF.find((r) => r[0] === id) || null;
 const SAMPLE_TREATMENTS = [
@@ -3811,6 +3892,8 @@ Object.assign(FR, {'Tap a number to save it. Add details only if you want to.': 
 Object.assign(FR, {'Choosing Wisely Canada recommendations (current web page)': 'Recommandations de Choisir avec soin Canada (page web actuelle)', 'Choosing Wisely Canada': 'Choisir avec soin Canada', 'Signs of a heart attack and stroke (current web page)': 'Signes d’une crise cardiaque et d’un AVC (page web actuelle)', 'Heart & Stroke Foundation of Canada': 'Fondation des maladies du cœur et de l’AVC du Canada', '811 and provincial health lines (current web pages)': '811 et lignes santé provinciales (pages web actuelles)', 'Provincial and territorial health ministries': 'Ministères de la Santé provinciaux et territoriaux', 'Ottawa Ankle Rules (JAMA, 1993)': 'Règles d’Ottawa pour la cheville (JAMA, 1993)', 'Ottawa Knee Rule (JAMA, 1996)': 'Règle d’Ottawa pour le genou (JAMA, 1996)', 'Canadian C-Spine Rule (JAMA, 2001)': 'Règle canadienne de la colonne cervicale (JAMA, 2001)'});
 Object.assign(FR, {'Nothing to show yet. Mark where it hurts on the body map or save a diary check-in, then come back here to see your report.': 'Rien à montrer pour l’instant. Indiquez où vous avez mal sur la carte du corps ou enregistrez un suivi dans le journal, puis revenez ici pour voir votre rapport.'});
 Object.assign(FR, {'Nothing to share yet. Mark where it hurts or save a diary check-in first.': 'Rien à partager pour l’instant. Indiquez où vous avez mal ou enregistrez d’abord un suivi dans le journal.'});
+Object.assign(FR, {'Long sessions (over 10% above the longest of the 30 days before):': 'Séances longues (plus de 10 % au-dessus de la plus longue des 30 jours précédents) :'});
+Object.assign(FR, {'Foot Function Index': 'Indice de fonction du pied', 'first': 'premier', 'lower is better': 'plus bas, c’est mieux'});
 const UI = {"aboutQH": "About you", "aboutQP": "Your age and gender change which causes are most likely.", "remHint": "Pick any hour and minute.", "appearance": "Appearance", "todayQ": "today?", "height": "Height:", "edit": "Edit", "choose": "Choose:", "layerOf": "Layer", "partsText": "labelled parts on this view. Zoom into an area to see them all, and tap any name to learn what it does.", "answersOpt": "Answers are optional, but each one helps rank the causes. Your age and body are used too:", "painOverTime": "pain over time", "howIsYour": "How’s your", "rankedUsing": "Ranked using where and how deep it hurts, your answers, and your age and body. Best match first.", "k1": "Skip", "k2": "I already have an account", "k3": "Back up your diary", "k4": "Sign in so your pain diary, spots and plans are safe if you change or lose your phone.", "k5": "Sign out", "k6": "Continue with Apple", "k7": "Continue with Google", "k8": "Email", "k9": "Continue with email", "k10": "Your health data is encrypted and stored in Canada [CONFIRM HOSTING]. We never sell it. [PRIVACY LINK]", "k11": "Not now", "k12": "Settings and privacy", "k13": "Account", "k14": "Manage account and backup", "k15": "Your profile", "k16": "Edit age and gender", "k17": "Language", "k18": "Accessibility", "k19": "Larger text", "k20": "Reduce motion", "k21": "Your data and privacy", "k22": "Your data stays on your phone. We never sell it.", "k23": "Back up my data (save a file)", "k24": "Delete all my data", "k25": "This deletes everything PainMap has saved on this phone: your diary, spots, treatments, plans and settings. This can’t be undone.", "k26": "Delete everything", "k27": "Cancel", "k28": "[PRIVACY POLICY LINK] · [TERMS LINK]", "k29": "About PainMap", "k30": "Medical content reviewed by [CLINICIAN NAME, CREDENTIALS]. PainMap gives general information and tracking. It is not a diagnosis and does not replace a health professional.", "k31": "Find a clinician", "k32": "Postal code", "k33": "Video visits only", "k34": "Call 811", "k35": "Call 911", "k36": "Clinic listings are placeholders. Partner clinics will be marked clearly as paid listings.", "k37": "Tell us about you", "k38": "We shape the body map to match your age and body, so the spots and parts line up with you.", "k39": "Age", "k40": "Gender (body type)", "k41": "Used only to shape the diagram and show the right organs. You can change it any time.", "k42": "Front", "k43": "Back", "k44": "Zoom", "k45": "Drag to locate", "k46": "Investigating", "k47": "Clear", "k48": "+ Add another spot", "k49": "Everything under this point, from the surface down. Tap a layer to peel to it.", "k50": "Or choose an area from a list", "k51": "How deep does it feel?", "k52": "What does it feel like?", "k53": "Overview", "k54": "Find pain", "k55": "Explore", "k56": "My diary", "k57": "A few quick questions", "k58": "How bad is the pain right now?", "k59": "No pain", "k60": "Worst imaginable", "k61": "How did it start?", "k62": "How long have you had it?", "k63": "What makes it worse?", "k64": "Choose all that apply.", "k65": "Anything else going on?", "k66": "See questions for your physio", "k67": "My pain diary", "k68": "Insights", "k69": "Tag a few check-ins with what your day was like and patterns will show up here.", "k70": "Tag today’s score: what was the day like?", "k71": "Notes (optional)", "k72": "Save today’s check-in", "k73": "My clinician’s plan", "k74": "Exercises your clinician gave you", "k75": "Doctor report", "k76": "One-page PDF · Open", "k77": "One-page PDF · Premium", "k78": "Medication and treatment log", "k79": "What did you take or try?", "k80": "Did it help?", "k81": "Log treatment", "k82": "Daily reminder", "k83": "Premium", "k84": "Remind me at", "k85": "All entries", "k86": "Stop any exercise that makes the pain sharper or worse. Plan reviewed by [PHYSIOTHERAPIST NAME]. This is general guidance, not a personal prescription.", "k87": "PainMap Premium", "k88": "Find it. Track it. Fix it.", "k89": "Turn your pain map into a recovery you can see.", "k90": "Yearly: free for 7 days, then $29.99 CAD per year. Monthly: $4.99 CAD per month. Prices include no tax; tax is added where it applies. Payment is charged to your App Store or Google Play account. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the trial or period, in your store account settings. Lifetime is a one-time purchase. Terms of use: [TERMS LINK] · Privacy policy: [PRIVACY LINK]", "k91": "Restore purchase", "k92": "Your pain summary", "k93": "Your pain", "k94": "Parts at this spot:", "k95": "Edit answers", "k96": "Call 811 · nurse line", "k97": "Your pain spots", "k98": "Linked pain patterns", "k99": "These spots together can point to one cause.", "k100": "Did you know?", "k101": "Get care right away if", "k102": "PainMap gives general information, not a diagnosis. If pain is severe, lasts more than a week or keeps getting worse, see a doctor or physiotherapist.", "k103": "Start over with a new spot", "k104": "Save to diary", "k105": "Units", "k106": "Confirm delete", "k107": "Type of care", "k108": "Settings", "k109": "Body side", "k110": "Body layer", "k111": "Zoom to area", "k112": "Body locator. Use the arrow keys to move it over the body, or drag it with a mouse or finger.", "k113": "Pain depth", "k114": "Pain type", "k115": "Back to body map", "k116": "Pain spot", "k117": "For example: sore after a long shift", "k118": "Notification preview", "k119": "Close", "k120": "Choose a plan", "delAcct": "Delete my account", "delAcctWarn": "This deletes your account, your backup and everything on this phone, and cancels nothing in the app store. To stop paying, cancel your subscription in your App Store or Google Play settings first.", "delAcctYes": "Delete my account", "collectH": "What we collect and why", "c1": "Pain spots, answers, diary, load and symptom logs: saved on this phone only, to show your history and build your report.", "c2": "Age and gender: saved on this phone only, to set up the body map.", "c3": "Only the waitlist form sends anything to us: your first name, email and province, if you fill it in.", "c4": "Purchase status: to unlock Premium.", "c5": "Anonymous usage counts: to find and fix confusing screens.", "c6": "Never collected: your location, contacts or photos. No usage stats, no advertising trackers. Never sold.", "newH": "What’s new", "new1": "Version 1.0", "new2": "Body map with 8 layers and 500+ named parts, in English and French.", "new3": "Pain diary with triggers, treatments and insights.", "new4": "Your clinician’s plan, ticked off each day, and a doctor report.", "a11yH": "Accessibility", "a11yP": "We aim to meet WCAG 2.1 AA. PainMap works with VoiceOver and TalkBack, supports larger text and reduced motion, and every body area can be chosen from a list instead of the drawing. Tell us about any barrier at [ACCESSIBILITY EMAIL].", "guardH": "Setting this up for someone under 16?", "guardP": "A parent or guardian must set up PainMap and agree to how their information is used.", "guardL": "I am the parent or guardian and I agree", "notDx": "Not a diagnosis. Use this to talk with a doctor, nurse or physiotherapist.", "goBack": "Go back", "profPrompt": "Make the map match you: add your age and gender for a more accurate body and better results.", "profAdd": "Add age and gender", "dismiss": "Not now", "moreLabels": "Show all labels", "fewerLabels": "Show fewer labels", "scrollHint": "Swipe beside the body to scroll", "tutText": "Drag this circle to where it hurts. Let go, then tap Choose.", "tutOk": "Got it", "samplesNote": "Entries marked “Sample” are examples to show how the diary works.", "hideSamples": "Hide examples", "showSamples": "Show examples", "emptyDiary": "No entries yet. Find your spot on the body map, then tap Save to diary on the results screen.", "rateH": "Glad it’s getting better!", "rateP": "Would you rate PainMap? It helps other people find it.", "rateYes": "Rate PainMap", "rpTitle": "Pain report for my appointment", "rpBuilt": "Built from your own entries. Check it, add your questions, then share it.", "rpWhere": "Where it hurts", "rpDiary": "Recent check-ins", "rpAnswers": "What I reported", "rpCauses": "Things to ask about (optional)", "rpTx": "Treatments tried", "rpQ": "My questions for the clinician", "rpQph": "For example: is it safe to keep running?", "rpShare": "Share as PDF", "rpPrint": "See the printable layout", "rpNone": "Nothing recorded yet.", "rpFoot": "Created by the patient with PainMap. General information only, not a diagnosis.", "lcAgree": "I agree to the", "lcTerms": "Terms of Use", "lcAnd": "and", "lcPrivacy": "Privacy Policy", "lcReq": "required", "lcOpt": "optional", "lcStats": "Share anonymous usage stats to help improve PainMap. Never your health entries.", "lcMail": "Email me tips and offers. Unsubscribe any time.", "lcRestore": "Restore purchases", "lcManage": "Manage subscription", "lcHelpH": "Help & feedback", "lcBug": "Report a problem", "lcIdea": "Send feedback", "lcDevice": "Include phone model and app version", "lcNoHealth": "Your diary and health details are never attached.", "lcSend": "Send", "lcSourcesBtn": "Medical sources", "lcSourcesH": "Medical sources", "lcSourcesP": "PainMap’s information is based on these guidelines and clinical rules. It is general information, not a diagnosis.", "lcReviewNote": "Editions checked November 2026. A pilot clinician reviews this list before patients use PainMap.", "lcSourcesFoot": "Content last reviewed: [DATE] by [CLINICIAN NAME, CREDENTIALS].", "lcNotifH": "Get a gentle daily reminder?", "lcNotifP": "One short notification at the time you pick, to log your pain. It never shows health details on the lock screen.", "lcNotifYes": "Allow notifications", "lcNotifNo": "Not now", "lcOr": "or", "lcMainNav": "Main", "lcChartAlt": "Line chart of pain score over time", "wkH": "Your progress", "sideH": "Left vs right", "sideNote": "Average pain from your check-ins. One side much worse often points to an injury or overuse; both sides alike can point to arthritis.", "fcH": "Pain patterns", "fcTeaser": "See which things, like sleep, stress and activity, went with higher pain in your own entries.", "fcUnlock": "Unlock with Premium", "b360Aria": "Open the 360° body", "b360Back": "Back to the body map", "inProg": "Introduction progress", "inBack": "Back", "inSafeH": "Before you start", "inSafeP": "Three things to know. Please read them, then tap the button below.", "inS1h": "It is not a diagnosis.", "inS1p": "PainMap shows conditions that match what you describe, as questions to ask your clinician. Only a clinician can diagnose you.", "inS2h": "In an emergency, call 911.", "inS2p": "For chest pain, trouble breathing, sudden weakness or a serious injury, don’t use the app. For advice, call 811.", "inS3h": "Your data stays yours.", "inS3p": "Your diary is private, stored in Canada and never sold.", "inAgree": "I understand PainMap is not a diagnosis, and I will call 911 in an emergency.", "inReplay": "Replay the introduction", "b3Title": "Spin the body and tap where it hurts", "b3Hint": "Drag to spin · tap to mark · double-tap or + to zoom · ◎ re-centres", "b3LayerLbl": "Layer", "b3ViewsLbl": "Turn the body", "b3Names": "Names", "b3SpinL": "Turn 45 degrees left", "b3SpinR": "Turn 45 degrees right", "b3Rotate": "Rotate", "b3Empty": "Tap anywhere on the body to drop a pin. Spin it first to reach the back or sides.", "b3YourSpot": "Your spot", "b3Choose": "Choose this spot", "b3FaceIt": "Turn to face it", "b3Clear": "Clear", "dyTools": "My clinician’s plan and doctor report"};
 
 
@@ -4716,7 +4799,7 @@ const planMuscles = (spot, type) => { const m = PLAN_MUSCLES.find((q) => q[0].te
 // third-party services and business details are for launch. Licences stay: the 3D models need their credits.
 const LEGAL_ORDER = ['privacy', 'terms', 'licences'];
 
-const PERSIST_KEYS = ["termsVersion", "termsAcceptedAt", "termsAdult", "termsRole", "loadLog", "stagePlan", "reactLog", "clinPlan", "howLong", "lang", "age", "sex", "profileSet", "introDone", "introAgree", "consentAsked", "termsOk", "analyticsOk", "marketingOk", "consentLog", "diary", "treatments", "txHidden", "txEdits", "diaryHidden", "diaryEdits", "hideSamples", "savedSpots", "plan", "planDone", "planSwap", "planChecks", "medReminders", "medNone", "reminderOn", "reminderTime", "reportNotes", "rpShowCauses", "guardianOk", "tutorialDone", "b3TourDone", "diarySpot"];
+const PERSIST_KEYS = ["termsVersion", "termsAcceptedAt", "termsAdult", "termsRole", "loadLog", "stagePlan", "reactLog", "clinPlan", "howLong", "lang", "age", "sex", "profileSet", "introDone", "introAgree", "consentAsked", "termsOk", "analyticsOk", "marketingOk", "consentLog", "diary", "treatments", "txHidden", "txEdits", "diaryHidden", "diaryEdits", "hideSamples", "savedSpots", "plan", "planDone", "planSwap", "planChecks", "medReminders", "medNone", "reminderOn", "reminderTime", "reportNotes", "rpShowCauses", "guardianOk", "tutorialDone", "b3TourDone", "diarySpot", "ffiLog"];
 // Printable report: the same 3-page layout as the physio PDF (quick guide, visual summary, daily log), built from
 // anyone's entries. D holds plain data from reportVals; T translates. Returns a complete HTML document.
 const PDF_ESC = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -4826,7 +4909,8 @@ function buildReportHtml(D, T) {
       + (tagRows.length ? '<ul style="margin:4px 0 0;padding-left:16px;font-size:9pt;line-height:1.35">' + tagRows.map((d) => '<li><b>' + E(d.label) + ' · ' + d.score + '/10:</b> ' + (d.tags.length ? E(d.tags.join(', ')) : '<span class="sub">' + E(d.act ? String(T(String(d.act))).split(' + ').map((x) => x.replace(/\s*\(.*\)\s*$/, '')).join(' + ') + ' · ' + T('no tags') : T('no tags')) + '</span>') + '</li>').join('') + '</ul><div class="sub" style="font-size:8.5pt;margin-top:3px">' + E(T('Highest score of each day, both sides. Dot = day has tags.')) + '</div>' : '<div class="sub">' + E(T('No tagged days yet.')) + '</div>') + '</div>'
       + '<div class="card"><h3><i>B</i>' + E(T('Load trend (acute:chronic ratio), for the physio to interpret')) + '</h3>'
       + (LD.series.length ? '<p style="margin:0 0 2px;font-size:11pt"><b>' + LD.cur.toFixed(2) + '</b> ' + E(LD.zone[1]) + (LD.weeks < 4 ? ' <span class="sub">(' + E(T('fewer than 4 weeks logged')) + ')</span>' : '') + '</p>' + acwrSvg(LD.series, 340, 140) : acwrSvg([], 340, 120).replace('</svg>', '<text x="184" y="68" font-size="11" font-weight="800" fill="#55626B" text-anchor="middle">' + E(T('No data yet')) + '</text></svg>') + '<p style="margin:4px 0 2px;font-size:9.5pt"><b>' + E(T('Not tracked yet. Log minutes and effort (1–10) for each run, practice or session in Load and symptoms.')) + '</b></p>')
-      + '<div class="sub" style="font-size:8.5pt">' + E(T('Last 7 days of load ÷ average week over 4 weeks. Load = minutes × effort (1–10). Bands: 0.8–1.3 steady, 1.3–1.5 rising fast, over 1.5 a spike. A trend, not an injury prediction.')) + (LD.series.length ? '' : ' ' + E(T('Needs about 4 weeks of logging.'))) + '</div></div>'
+      + '<div class="sub" style="font-size:8.5pt">' + E(T('Last 7 days of load ÷ average week over 4 weeks. Load = minutes × effort (1–10). Bands: 0.8–1.3 steady, 1.3–1.5 rising fast, over 1.5 a spike. A trend, not an injury prediction.')) + (LD.series.length ? '' : ' ' + E(T('Needs about 4 weeks of logging.'))) + '</div>'
+      + (LD.spikeList.length ? '<p style="margin:6px 0 0;font-size:9.5pt"><b>⚠ ' + E(T('Long sessions (over 10% above the longest of the 30 days before):')) + '</b> ' + LD.spikeList.slice(0, 3).map((x) => E(LD.short(x.iso) + ' ' + x.act + ' +' + x.pct + '%')).join(' · ') + '</p>' : '') + '</div>'
       + '<div class="card wide"><h3><i>C</i>' + E(T('Staged return to 100%')) + (st ? '' : ' · ' + E(T('to be set by my physiotherapist'))) + '</h3>'
       + (st ? '<p style="margin:0 0 4px"><b>' + E(st.act + (st.full ? ' (' + st.full + ')' : '')) + '</b> · ' + E(T('steps of')) + ' ' + st.step + '% · ' + E(T('pain limit')) + ' ' + st.limit + '/10 · ' + E(T('set by my clinician')) + '<br><b>' + E(T('Now')) + ': ' + (st.started ? st.cur + '%' : '–') + '</b> · ' + E(stText) + '</p>'
         + (ses.length ? '<table class="mini"><tr><td><b>' + E(T('Date')) + '</b></td><td><b>% </b></td><td><b>' + E(T('Minutes')) + '</b></td><td><b>' + E(T('Effort')) + '</b></td><td><b>' + E(T('Pain during / after')) + '</b></td></tr>' + ses.map((e) => '<tr><td>' + E(LD.short(e.iso)) + '</td><td>' + e.pct + '%</td><td>' + e.min + '</td><td>' + e.rpe + '/10</td><td>' + e.pd + ' / ' + e.pa + '</td></tr>').join('') + '</table>' : '')
@@ -4844,6 +4928,9 @@ function buildReportHtml(D, T) {
 // Load and symptoms (asked for by a physiotherapist): training load with the acute:chronic ratio,
 // a staged return-to-activity log, reactive symptoms, and the daily symptom score with its tags.
 // Load for one session = minutes × effort (1–10). Acute = last 7 days; chronic = average week over the last 28 days.
+// Sessions of the same activity are compared: anything with "run", "jog" or "course" counts as running.
+const actKey = (a) => { const t = String(a || '').toLowerCase(); return /run|jog|course|courir/.test(t) ? 'run' : t.replace(/[\d.,]+\s*(km|k|min)\b/g, '').trim(); };
+const kmOf = (a) => { const m = String(a || '').match(/(\d+(?:[.,]\d+)?)\s*(km|k)\b/i); return m ? parseFloat(m[1].replace(',', '.')) : null; };
 function loadCalc(s, T, locale) {
   const pad = (n) => String(n).padStart(2, '0');
   const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -4891,7 +4978,18 @@ function loadCalc(s, T, locale) {
     scoreDays.push({ iso: d, label: short(d), act: (es.filter((e) => e.activity).slice(-1)[0] || {}).activity || '', score: es.length ? Math.max(...es.map((e) => e.pain)) : null, tags: es.length ? [...new Set([].concat(...es.map((e) => e.tags || [])))].map(tagName) : [] });
   }
   const react = (s.reactLog || []).slice().sort((a, b) => (b.iso + b.id).localeCompare(a.iso + a.id));
-  return { log, series, cur, zone: zoneOf(cur), weeks, weekLoad, stage, react, scoreDays, short, today,
+  // Single-session spikes: a session more than 10% longer than the longest of the same activity in the 30 days before it.
+  // Distance is used when both sessions give one in km (for example "6 km run"), otherwise minutes.
+  const spikes = {};
+  log.forEach((e, i) => {
+    const key = actKey(e.act), km = kmOf(e.act), from = shift(e.iso, -30);
+    const prior = log.slice(0, i).filter((x) => actKey(x.act) === key && x.iso >= from && x.iso <= e.iso);
+    if (!prior.length) return;
+    const useKm = km != null && prior.every((x) => kmOf(x.act) != null);
+    const val = useKm ? km : Number(e.min) || 0, max = Math.max(...prior.map((x) => (useKm ? kmOf(x.act) : Number(x.min) || 0)));
+    if (max > 0 && val > max * 1.1) spikes[e.id] = { iso: e.iso, act: e.act, pct: Math.round((val / max - 1) * 100), val, max, unit: useKm ? 'km' : 'min' };
+  });
+  return { log, series, cur, zone: zoneOf(cur), weeks, weekLoad, stage, react, scoreDays, short, today, spikes, spikeList: Object.values(spikes).sort((x, y) => y.iso.localeCompare(x.iso)),
     has: log.length > 0 || react.length > 0 || !!plan || scoreDays.some((d) => d.score != null && d.tags.length) };
 }
 const RX_WHEN = [['during', 'During the activity'], ['after', 'Right after'], ['later', 'Later that day'], ['morning', 'Next morning']];
@@ -4938,7 +5036,7 @@ class Component extends DCLogic {
       answers: { pain: 5, onset: null, duration: null, worse: [], symptoms: [], spread: null, worst: null, impact: [], redflags: [] },
       premium: PILOT_FREE || (props.startPremium !== false && props.startPremium !== 'false'), diary: [], diarySpot: null, diaryPoint: null, checkPain: 4, checkDate: '', checkTime: '', checkAct: '', checkActOther: '', editDate: '', editTime: '', editAct: '', editActOther: '',
       plan: null, planDone: {}, paywallFrom: 'find', priceSel: 'yearly', toast: '',
-      savedSpots: [], checkTags: [], checkNote: '', checkMore: false, treatments: [], txWhat: 'Ice', txHelped: 'yes', txRelief: '', txEdRelief: '', txDate: '', txHidden: [], txDelAsk: null, txEdits: {}, txEditKey: null, txEdWhat: 'Ice', txEdHelped: 'yes', diaryHidden: [], diaryDelAsk: null, diaryEdits: {}, diaryEditKey: null, editPain: 0, editTags: [], editNote: '',
+      savedSpots: [], checkTags: [], checkNote: '', checkMore: false, ffiLog: [], ffiAns: {}, treatments: [], txWhat: 'Ice', txHelped: 'yes', txRelief: '', txEdRelief: '', txDate: '', txHidden: [], txDelAsk: null, txEdits: {}, txEditKey: null, txEdWhat: 'Ice', txEdHelped: 'yes', diaryHidden: [], diaryDelAsk: null, diaryEdits: {}, diaryEditKey: null, editPain: 0, editTags: [], editNote: '',
       reminderOn: false, reminderTime: '19:00', units: 'cm', heightCm: 170, bigText: false, reduceMotion: false, theme: 'system',
       termsVersion: '', termsAcceptedAt: '', termsAdult: false, termsRole: '', gateTick: false, gateAdult: false, gateClin: false, rfAlert: null,
       deleteAsk: false, delAcctAsk: false, tutorialDone: false, reportNotes: '', reportFrom: 'diary', rpShowCauses: false, doctorFrom: 'report', introDone: false, introAgree: false, consentAsked: false, crashOk: false, consentLog: [], legalDoc: 'privacy', legalFrom: 'settings', delEmail: '', delScope: 'all', precise: null, from360: 'find', b3Angle: 25, b3Layer: 'muscle', b3Names: true, b3Pin: null, b3Focus: null, b3Ready: false, b3Err: false, b3Prog: 0, termsOk: false, analyticsOk: false, marketingOk: false, notifAsk: false, notifAllowed: false, fbOpen: null, fbText: '', fbDevice: true, sourcesFrom: 'settings', allLabels: false, hideSamples: false, profilePromptOff: false, showRate: false, guardianOk: false, account: null, accountEmail: '', accountFrom: 'settings', settingsFrom: 'find',
@@ -5503,6 +5601,55 @@ class Component extends DCLogic {
       }
     };
   }
+  ffiVals(s, accent) {
+    const fr = s.lang === 'fr', L2 = (en, f) => (fr ? f : en);
+    const log = (s.ffiLog || []).slice().sort((a, b) => a.iso.localeCompare(b.iso) || a.id - b.id);
+    const last = log[log.length - 1], first = log[0];
+    const day = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(fr ? 'fr-CA' : 'en-CA', { month: 'short', day: 'numeric' }).replace('.', '');
+    const parts = (r) => L2('pain', 'douleur') + ' ' + r.pain + ' · ' + L2('difficulty', 'difficulté') + ' ' + r.dis + ' · ' + L2('activity', 'activité') + ' ' + (r.act == null ? '–' : r.act);
+    const change = last && first && last !== first ? last.total - first.total : null;
+    const ans = s.ffiAns || {};
+    const done = FFI_ITEMS.filter((it) => ans[it[0]] !== undefined).length;
+    const complete = done === FFI_ITEMS.length;
+    const colOf = (n) => (n <= 3 ? ['#DDF3E4', '#14532D'] : n <= 6 ? ['#FFF1D6', '#5A3A00'] : ['#FDE7E2', '#7A1E10']);
+    const rows = FFI_ITEMS.map((it, i) => {
+      const g = FFI_GROUPS.find((x) => x[0] === it[1]), head = i === 0 || FFI_ITEMS[i - 1][1] !== it[1], v = ans[it[0]];
+      const pick = (val) => () => this.setState({ ffiAns: Object.assign({}, this.state.ffiAns, { [it[0]]: val }) });
+      return {
+        headOn: head, head: L2(g[1], g[2]), headQ: L2(g[3], g[4]), headScale: L2(g[5], g[6]),
+        id: 'ffi-' + it[0], q: (i + 1) + '. ' + L2(it[2], it[3]),
+        nums: Array.from({ length: 11 }, (_, n) => { const on = v === n, c = colOf(n); return { n: String(n), label: L2(it[2], it[3]) + ' ' + n + '/10', pressed: on ? 'true' : 'false', bg: on ? 'var(--ink)' : c[0], fg: on ? 'var(--bg)' : c[1], pick: pick(n) }; }),
+        naPressed: v === null ? 'true' : 'false', naBg: v === null ? 'var(--ink)' : 'var(--card)', naFg: v === null ? 'var(--bg)' : 'var(--ink)', naPick: pick(null), naLabel: L2('Does not apply to me', 'Ne s’applique pas à moi')
+      };
+    });
+    return {
+      onFfi: s.screen === 'ffi',
+      ffiTitle: L2('Foot Function Index', 'Indice de fonction du pied (FFI)'),
+      ffiIntro: L2('23 questions about the past week, about 3 minutes. Your physio can compare your score from week to week. Lower is better.', '23 questions sur la semaine dernière, environ 3 minutes. Votre physio peut comparer votre score d’une semaine à l’autre. Plus bas, c’est mieux.'),
+      ffiNote: L2('Foot Function Index: Budiman-Mak, Conrad and Roach, 1991. Free to use.', 'Indice de fonction du pied : Budiman-Mak, Conrad et Roach, 1991. Libre d’utilisation. Traduction française de PainMap, non validée.'),
+      ffiRows: rows,
+      ffiProgress: done + ' / ' + FFI_ITEMS.length + ' ' + L2('answered', 'répondues'),
+      ffiSaveBg: complete ? accent : 'var(--disabled)', ffiSaveFg: complete ? '#FFFFFF' : 'var(--muted)',
+      ffiSaveText: complete ? L2('Save this week’s score', 'Enregistrer le score de la semaine') : L2('Answer every question to save', 'Répondez à chaque question pour enregistrer'),
+      ffiSave: () => {
+        if (!complete) { this.flash(L2('Answer every question, or choose “Does not apply to me”.', 'Répondez à chaque question, ou choisissez « Ne s’applique pas à moi ».')); return; }
+        const sc = ffiScore(ans), d = new Date(), pad = (x) => String(x).padStart(2, '0');
+        const iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        this.setState({ ffiLog: (s.ffiLog || []).filter((r) => r.iso !== iso).concat([Object.assign({ id: Date.now(), iso, ans }, sc)]), ffiAns: {}, screen: 'load' });
+        this.flash(L2('Foot Function Index saved: ', 'Indice enregistré : ') + sc.total + '/100');
+      },
+      ffiBack: () => this.setState({ screen: 'load' }),
+      // Summary card on the Load and symptoms screen.
+      ffiCardH: L2('Weekly foot questionnaire', 'Questionnaire hebdomadaire sur le pied'),
+      ffiCardP: last
+        ? L2('Latest', 'Dernier') + ' (' + day(last.iso) + '): ' + last.total + '/100 · ' + parts(last) + (change != null ? ' · ' + (change === 0 ? L2('no change since ', 'aucun changement depuis le ') : Math.abs(change) + ' ' + (change < 0 ? L2('points better since ', 'points de mieux depuis le ') : L2('points worse since ', 'points de plus depuis le '))) + day(first.iso) : '')
+        : L2('The Foot Function Index physios use: 23 questions, about 3 minutes, once a week. Your scores go into your doctor report.', 'L’indice de fonction du pied utilisé par les physios : 23 questions, environ 3 minutes, une fois par semaine. Vos scores vont dans votre rapport.'),
+      ffiCardSub: last ? L2('Lower is better. A change of about 7 points or more is usually meaningful.', 'Plus bas, c’est mieux. Un changement d’environ 7 points ou plus est généralement significatif.') : '',
+      ffiCardSubOn: !!last,
+      ffiStart: () => this.setState({ screen: 'ffi', ffiAns: {} }),
+      ffiStartText: last && last.iso === log[log.length - 1].iso && last.iso === new Date().toISOString().slice(0, 10) ? L2('Redo today’s questions', 'Refaire les questions d’aujourd’hui') : L2('Answer this week’s questions', 'Répondre aux questions de la semaine')
+    };
+  }
   loadVals(s, accent) {
     if (s.screen !== 'load') return { onLoad: false };
     const T = (en) => tr(en, s.lang);
@@ -5553,9 +5700,20 @@ class Component extends DCLogic {
       alEarly: L.weeks < 4 && L.series.length > 0, alEarlyText: T('Fewer than 4 weeks logged, so the ratio is still settling.'),
       alKey: T('Green 0.8–1.3 steady · amber 1.3–1.5 rising fast · red over 1.5 a spike. These bands describe how fast your load changes. They don’t predict injury; your physio decides what they mean for you.'),
       alWeek: T('Load in the last 7 days') + ': ' + L.weekLoad,
-      alList: L.log.slice(-6).reverse().map((e) => ({ text: L.short(e.iso) + ' · ' + e.act + ' · ' + e.min + ' ' + T('min') + ' × ' + e.rpe + ' = ' + (e.min * e.rpe) + (e.staged && e.pct !== '' ? ' · ' + e.pct + '%' : '') + (e.staged ? ' · ' + T('pain') + ' ' + e.pd + '/' + e.pa : ''),
+      alList: L.log.slice(-6).reverse().map((e) => ({ text: L.short(e.iso) + ' · ' + e.act + ' · ' + e.min + ' ' + T('min') + ' × ' + e.rpe + ' = ' + (e.min * e.rpe) + (e.staged && e.pct !== '' ? ' · ' + e.pct + '%' : '') + (e.staged ? ' · ' + T('pain') + ' ' + e.pd + '/' + e.pa : '') + (L.spikes[e.id] ? ' · ⚠ +' + L.spikes[e.id].pct + '%' : ''),
         remove: () => this.setState({ loadLog: (s.loadLog || []).filter((x) => x.id !== e.id) }), delLabel: T('Delete') + ': ' + e.act })),
       alHasList: L.log.length > 0,
+      ...(() => {
+        const fr = s.lang === 'fr', since = new Date(Date.parse(L.today + 'T12:00:00') - 14 * 86400000).toISOString().slice(0, 10), sp = L.spikeList.filter((x) => x.iso >= since)[0];
+        const unit = (x) => x.unit === 'km' ? 'km' : 'min';
+        return {
+          alSpikeOn: !!sp,
+          alSpikeH: fr ? 'Séance plus longue que d’habitude' : 'Longer session than usual',
+          alSpikeText: !sp ? '' : fr
+            ? L.short(sp.iso) + ' · ' + sp.act + ' : ' + sp.pct + ' % de plus que votre plus longue séance des 30 jours précédents (' + String(sp.max).replace('.', ',') + ' ' + unit(sp) + '). Dans une étude de 2025 auprès de 5 205 coureurs, une sortie de plus de 10 % au-dessus de la plus longue des 30 derniers jours était associée à plus de blessures. Parlez-en à votre physio.'
+            : L.short(sp.iso) + ' · ' + sp.act + ': ' + sp.pct + '% longer than your longest session in the 30 days before (' + sp.max + ' ' + unit(sp) + '). In a 2025 study of 5,205 runners, single runs more than 10% over the longest of the past 30 days were linked to more injuries. Mention it to your physio.'
+        };
+      })(),
       // 3. Staged return to 100%.
       srH: T('Staged return to 100%'), srSub: T('Set up only what your clinician told you: the activity, its full amount, the step size and your pain limit. PainMap applies that rule; it does not set it.'),
       srHas: !!st, srEdit: !st || !!s.srEditing,
@@ -6192,7 +6350,7 @@ class Component extends DCLogic {
       age: s.age ? String(s.age) : '—', areaShort: whereTxt || '—', duration: durTxt,
       stats: pdfStats, lines: qgLines,
       painRows: painRows.map((r) => [r[0], r[1]]),
-      histRows: histRows.map((r) => [r[0] === T('Condition') ? T('Possible cause in my diary') : r[0], r[1]]).concat(howId ? [[T('How long'), durTxt]] : []),
+      histRows: histRows.map((r) => [r[0] === T('Condition') ? T('Possible cause in my diary') : r[0], r[1]]).concat(howId ? [[T('How long'), durTxt]] : []).concat((() => { const fl = (s.ffiLog || []).slice().sort((a, b) => a.iso.localeCompare(b.iso)); if (!fl.length) return []; const z = fl[fl.length - 1], f0 = fl[0], dd = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(pdfLoc, { month: 'short', day: 'numeric' }).replace('.', ''); return [[T('Foot Function Index'), z.total + '/100 (' + dd(z.iso) + ')' + (fl.length > 1 ? ' · ' + T('first') + ' ' + f0.total + ' (' + dd(f0.iso) + ')' : '') + ' · ' + T('lower is better')]]; })()),
       actRows: wkNames.map((nm) => [T(nm).replace(/\s*\(.*\)\s*$/, ''), wkDays.filter((d) => wkParts(d).indexOf(nm) >= 0).length + ' ' + T('days in the last week')]).concat(wkKnown >= 4 ? [[T('Rest days'), String(wkDays.filter((d) => dayAct[d] && isRest(dayAct[d])).length)]] : []),
       tx: (s.clinPlan || []).map((c) => ({ what: T('Clinician plan') + ': ' + c.what + (c.dose ? ' (' + c.dose + ')' : ''), how: (c.done || []).filter((d) => pdfIso(new Date()) >= d && Date.parse(pdfIso(new Date()) + 'T12:00:00') - Date.parse(d + 'T12:00:00') < 7 * dayMs).length + '/7 ' + T('days done') })).concat((() => { const isStr = (t) => /^strength\b|not for relief/i.test(String(t.what || '')); const txs = s.treatments.filter((t) => both.indexOf(t.spot) >= 0 && t.what !== 'None').slice(-8);
         const nm = (t) => T(t.what).replace(/^(Strength|Renforcement)\s*:\s*/i, '').replace(/\s*\(.*\)\s*$/, '');
@@ -6870,6 +7028,7 @@ class Component extends DCLogic {
       ...this.careVals(s, accent),
       ...this.cplanVals(s, accent),
       ...this.loadVals(s, accent),
+      ...this.ffiVals(s, accent),
       ...this.safetyVals(s, accent),
       openLoad: () => this.setState({ screen: 'load' }), openLoadH: tr('Load and symptoms', s.lang), openLoadP: tr('Training load, return-to-activity steps and new symptoms', s.lang),
       dragStart,
