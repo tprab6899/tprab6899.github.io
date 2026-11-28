@@ -6299,9 +6299,15 @@ class Component extends DCLogic {
     const qgPins = mapSpots.slice(0, 6).map((sp, i) => { const f = footPos(sp); const last = s.diary.filter((e) => e.spot === sp && typeof e.pain === 'number').slice(-1)[0];
       return { n: i + 1, x: f.x, y: f.y, ty: f.y + 4.5, label: T(sp), pain: last ? last.pain + '/10' : '' }; });
     // Seven days ending on the latest check-in: which activities happened each day.
-    const wkDays = []; if (lastE && lastE.iso) { const end = Date.parse(lastE.iso + 'T12:00:00'); for (let k = 6; k >= 0; k--) { const d = new Date(end - k * dayMs); wkDays.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } }
-    const wkParts = (d) => dayAct[d] && !noAct(dayAct[d]) ? String(dayAct[d]).split(' + ').map(actName).filter(Boolean) : [];
-    const wkKnown = wkDays.filter((d) => dayAct[d]).length;
+    // Sessions from Load and symptoms count too; a run of any distance is listed as Running.
+    const ldLog = (s.loadLog || []).filter((e) => e.iso && e.act);
+    const ldName = (a) => (actKey(a) === 'run' ? 'Running' : String(a).trim());
+    const lastLd = ldLog.reduce((m, e) => (e.iso > m ? e.iso : m), '');
+    const wkEnd = [lastE && lastE.iso ? lastE.iso : '', lastLd].sort().pop();
+    const wkDays = []; if (wkEnd) { const end = Date.parse(wkEnd + 'T12:00:00'); for (let k = 6; k >= 0; k--) { const d = new Date(end - k * dayMs); wkDays.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } }
+    const wkParts = (d) => { const out = dayAct[d] && !noAct(dayAct[d]) ? String(dayAct[d]).split(' + ').map(actName).filter(Boolean) : [];
+      ldLog.filter((e) => e.iso === d).forEach((e) => { const n = ldName(e.act); if (out.indexOf(n) < 0) out.push(n); }); return out; };
+    const wkKnown = wkDays.filter((d) => dayAct[d] || ldLog.some((e) => e.iso === d)).length;
     const wkNames = []; wkDays.forEach((d) => wkParts(d).forEach((p) => { if (wkNames.indexOf(p) < 0) wkNames.push(p); }));
     const WKC = ['#5B6B9A', '#B4530B', '#0F6B6E', '#7A4E9A', '#3E7D3E'];
     const DOW = s.lang === 'fr' ? ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
