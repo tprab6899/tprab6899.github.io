@@ -4899,6 +4899,8 @@ function buildReportHtml(D, T) {
     + '<div class="card"><h3><i>6</i>' + E(T('My question')) + '</h3><p style="margin:0;font-size:12.5pt;font-weight:800">' + E(D.question || T('No question added yet')) + '</p></div>'
     + '<div class="card wide"><h3><i>7</i>' + E(T('Physiotherapist notes')) + '</h3><div style="height:52px"></div></div>'
     + '</div>' + nd + foot(1) + '</section>';
+  // A lined box for the physiotherapist's notes, on every page.
+  const ptNotes = (rows, badge) => '<div class="card wide" style="margin-top:8px"><h3>' + (badge ? '<i>' + badge + '</i>' : '') + E(T('Physiotherapist notes')) + '</h3><table class="fill">' + '<tr><td>&nbsp;</td></tr>'.repeat(rows) + '</table></div>';
   const p2 = '<section class="page">' + head('<h1>' + E(T('Visual summary')) + '</h1>', E(T('Where it hurts, how much, and what may be loading it · from my own entries')))
     + '<div class="grid" style="margin-top:10px">'
     + '<div class="card"><h3><i>A</i>' + E(D.pins.length ? T('Pain map: footprints seen from above') : T('Where it hurts')) + '</h3>' + (D.pins.length ? pdfFeet(D.pins, '100%', '230', T) : '<ol style="font-size:11pt;line-height:1.6">' + D.spotList.map((x) => '<li><b style="color:' + RED + '">' + E(x.label) + '</b>' + [x.layer, x.pain].filter(Boolean).map((v) => ' · ' + E(v)).join('') + '</li>').join('') + '</ol>') + '</div>'
@@ -4906,11 +4908,11 @@ function buildReportHtml(D, T) {
     + '<div class="card wide"><h3><i>C</i>' + E(T('Pain over time (0–10)')) + '</h3>' + (D.chartDays.length >= 2 ? pdfPainChart(D, T, 190) + legend : '<p>' + E(T('Log a few diary check-ins to see your pain over time here.')) + '</p>') + '</div>'
     + '<div class="card"><h3><i>D</i>' + E(T('Last 7 days of activity')) + '</h3>' + (D.week.rows.length ? '<table class="wk"><tr><th></th>' + weekHead + '</tr>' + weekRows + '</table><div class="sub">' + E(T('Filled = activity that day. Red = 2 or more in one day.')) + '</div>' : '<p>' + E(T('No activities logged yet')) + '</p>') + '</div>'
     + '<div class="card"><h3><i>E</i>' + E(T('How long relief lasts')) + '</h3>' + (D.relief.length ? reliefRows + '<div class="sub">' + E(T('Bars show how long each treatment helped before the pain came back.')) + '</div>' : '<p>' + E(T('No relief times logged yet')) + '</p>') + '</div>'
-    + '</div>' + nd + foot(2) + '</section>';
+    + '</div>' + ptNotes(3, 'F') + nd + foot(2) + '</section>';
   const p3 = '<section class="page">' + head('<h1>' + E(T('Daily log')) + '</h1>', E(D.logRange + ' · ' + T('newest first')))
     + '<table class="log"><tr><th>' + E(T('Date')) + '</th><th>' + E(T('Activity')) + '</th>' + D.logCols.map((c) => '<th>' + E(c) + '</th>').join('') + '<th>' + E(T('Note')) + '</th></tr>' + logRows + '</table>'
     + '<div class="nd" style="background:#F1F4F5;border-color:#5E6A70;color:#101820"><b>' + E(T('How this log was made.')) + '</b> ' + E(T('Each row is a check-in from my PainMap diary. Days without a check-in show as not recorded. * = remembered and entered later, not written down that day.')) + '</div>'
-    + foot(3) + '</section>';
+    + ptNotes(5) + foot(3) + '</section>';
   // Page 4 (pm-pdf4): load and symptoms, always included. Blank fill-in forms where nothing is logged yet,
   // so the clinician can write the staged return plan on the printout.
   const LD = D.load;
