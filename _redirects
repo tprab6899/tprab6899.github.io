@@ -1,0 +1,3 @@
+# Clinic QR codes: each clinic has its own short link, /c/<clinic>, which opens the app.
+# The clinic name rides along as ?clinic=<clinic>; the app does not record or send it.
+/c/:clinic  /?clinic=:clinic  302
