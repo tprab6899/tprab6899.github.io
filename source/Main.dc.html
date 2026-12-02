@@ -4912,7 +4912,7 @@ function buildReportHtml(D, T) {
   const p3 = '<section class="page">' + head('<h1>' + E(T('Daily log')) + '</h1>', E(D.logRange + ' · ' + T('newest first')))
     + '<table class="log"><tr><th>' + E(T('Date')) + '</th><th>' + E(T('Activity')) + '</th>' + D.logCols.map((c) => '<th>' + E(c) + '</th>').join('') + '<th>' + E(T('Note')) + '</th></tr>' + logRows + '</table>'
     + '<div class="nd" style="background:#F1F4F5;border-color:#5E6A70;color:#101820"><b>' + E(T('How this log was made.')) + '</b> ' + E(T('Each row is a check-in from my PainMap diary. Days without a check-in show as not recorded. * = remembered and entered later, not written down that day.')) + '</div>'
-    + ptNotes(5) + foot(3) + '</section>';
+    + ptNotes(8) + foot(3) + '</section>';
   // Page 4 (pm-pdf4): load and symptoms, always included. Blank fill-in forms where nothing is logged yet,
   // so the clinician can write the staged return plan on the printout.
   const LD = D.load;
