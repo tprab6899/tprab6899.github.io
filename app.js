@@ -2907,7 +2907,7 @@ function buildReportHtml(D, T) {
     + '<div class="card"><h3><i>4</i>' + E(T('Tried so far')) + (D.tx.some((t) => t.strength) ? ' · ' + E(T('relief or strength')) : '') + '</h3>' + (D.tx.length ? '<table class="mini tx">' + D.tx.map((t) => '<tr><td>' + E(t.what) + '</td><td>' + E(t.how) + '</td></tr>').join('') + '</table>' : '<p style="margin:0">' + E(T('Nothing logged yet')) + '</p>') + '</div>'
     + '<div class="card"><h3><i>5</i>' + E(T('Where it hurts')) + '</h3>' + card5 + '</div>'
     + '<div class="card"><h3><i>6</i>' + E(T('My question')) + '</h3><p style="margin:0;font-size:12.5pt;font-weight:800">' + E(D.question || T('No question added yet')) + '</p></div>'
-    + '<div class="card wide"><h3><i>7</i>' + E(T('Physiotherapist notes')) + '</h3><div style="height:52px"></div></div>'
+    + '<div class="card wide"><h3><i>7</i>' + E(T('Physiotherapist notes')) + '</h3><table class="fill">' + '<tr><td>&nbsp;</td></tr>'.repeat(4) + '</table></div>'
     + '</div>' + nd + foot(1) + '</section>';
   // A lined box for the physiotherapist's notes, on every page.
   const ptNotes = (rows, badge) => '<div class="card wide" style="margin-top:8px"><h3>' + (badge ? '<i>' + badge + '</i>' : '') + E(T('Physiotherapist notes')) + '</h3><table class="fill">' + '<tr><td>&nbsp;</td></tr>'.repeat(rows) + '</table></div>';
