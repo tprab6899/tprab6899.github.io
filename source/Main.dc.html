@@ -1970,14 +1970,20 @@ button{font-family:inherit}
         </sc-if>
       <a href="{{privacyUrl}}" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 14px; font-weight: 800; color: var(--tealtext)">{{gatePrivacy}}</a>
       <a href="{{termsUrl}}" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 14px; font-weight: 800; color: var(--tealtext)">{{gateTerms}}</a>
-      <div style="display: flex; align-items: flex-start; gap: 12px; padding: 6px 0; color: var(--stageink); font-size: 16px; line-height: 1.4; font-weight: 800">
-        <button type="button" role="checkbox" aria-checked="{{gateTickOn}}" aria-labelledby="gate-l-all" onClick="{{gateToggle}}" style="flex: 0 0 auto; width: 26px; height: 26px; padding: 0; margin: 0; border-radius: 7px; box-sizing: border-box; border: 2px solid {{gateBoxBd}}; background: {{gateBoxBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{gateTk}}"><path d="M5 12l5 5L20 7"></path></svg></button>
-        <div id="gate-l-all" style="display: flex; flex-direction: column; gap: 4px"><span>{{gateConfirmL}}</span>
-          <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
-            <li>{{gateTickL}}</li>
-            <sc-if value="{{gateClinOn}}" hint-placeholder-val="{{ true }}"><li>{{gateClinL}}</li></sc-if>
-            <li>{{gateAdultL}}</li>
-            </ul>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 6px 0; color: var(--stageink); font-size: 16px; line-height: 1.4; font-weight: 800">
+          <button type="button" role="checkbox" aria-checked="{{gateTickOn}}" aria-labelledby="gate-l-tick" onClick="{{gateToggle}}" style="flex: 0 0 auto; width: 26px; height: 26px; padding: 0; margin: 0; border-radius: 7px; box-sizing: border-box; border: 2px solid {{gateBoxBd}}; background: {{gateBoxBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{gateTk}}"><path d="M5 12l5 5L20 7"></path></svg></button>
+          <span id="gate-l-tick">{{gateTickL}}</span>
+          </div>
+        <sc-if value="{{gateClinOn}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 6px 0; color: var(--stageink); font-size: 16px; line-height: 1.4; font-weight: 800">
+            <button type="button" role="checkbox" aria-checked="{{gateClinTickOn}}" aria-labelledby="gate-l-clin" onClick="{{gateClinToggle}}" style="flex: 0 0 auto; width: 26px; height: 26px; padding: 0; margin: 0; border-radius: 7px; box-sizing: border-box; border: 2px solid {{gateClinBd}}; background: {{gateClinBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{gateClinTk}}"><path d="M5 12l5 5L20 7"></path></svg></button>
+            <span id="gate-l-clin">{{gateClinL}}</span>
+            </div>
+          </sc-if>
+        <div style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 6px 0; color: var(--stageink); font-size: 16px; line-height: 1.4; font-weight: 800">
+          <button type="button" role="checkbox" aria-checked="{{gateAdultOn}}" aria-labelledby="gate-l-adult" onClick="{{gateAdultToggle}}" style="flex: 0 0 auto; width: 26px; height: 26px; padding: 0; margin: 0; border-radius: 7px; box-sizing: border-box; border: 2px solid {{gateAdultBd}}; background: {{gateAdultBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{gateAdultTk}}"><path d="M5 12l5 5L20 7"></path></svg></button>
+          <span id="gate-l-adult">{{gateAdultL}}</span>
           </div>
         </div>
       <button type="button" disabled="{{gateOff}}" onClick="{{gateAccept}}" style="width: 100%; min-height: 54px; border: 0; border-radius: 16px; font-size: 17px; font-weight: 800; cursor: pointer; background: {{gateBtnBg}}; color: {{gateBtnFg}}">{{gateBtn}}</button>
@@ -5559,7 +5565,7 @@ class Component extends DCLogic {
   // pilot banner, real backup/restore and delete-everything.
   safetyVals(s, accent) {
     const T = (x) => tr(x, s.lang);
-    const ticked = !!s.gateTick;
+    const ticked = !!s.gateTick && !!s.gateAdult && (PILOT_PHASE !== 'clinicians' || !!s.gateClin);
     const rf = s.rfAlert ? REDFLAGS.find((r) => r[0] === s.rfAlert) : null;
     const now911 = rf && RF_URGENCY[rf[0]] === '911';
     return {
@@ -5577,7 +5583,7 @@ class Component extends DCLogic {
       gateL2: T('What you enter stays on this phone. It is private and never sold. You can back it up or delete it in Settings.'),
       gateL3: T('This is a pilot version, so some things may change or not work yet.'),
       gatePrivacy: T('Read what PainMap collects (privacy)'),
-      gateConfirmL: T('Tick to confirm:'), gateTickL: T('I understand the points above'), gateTickOn: s.gateTick ? 'true' : 'false', gateTk: s.gateTick ? 1 : 0,
+      gateTickL: T('I understand the points above'), gateTickOn: s.gateTick ? 'true' : 'false', gateTk: s.gateTick ? 1 : 0,
       gateClinOn: PILOT_PHASE === 'clinicians', gateClinP: T('During this first pilot phase, PainMap is only for clinicians testing it themselves. Patients come later, once a clinician has checked the content.'),
       gateClinL: T('I’m a health professional testing PainMap. I won’t use it with patients yet.'), gateClinTickOn: s.gateClin ? 'true' : 'false', gateClinTk: s.gateClin ? 1 : 0,
       gateClinBd: s.gateClin ? accent : 'var(--muted)', gateClinBg: s.gateClin ? accent : 'var(--card)', gateClinToggle: () => this.setState({ gateClin: !this.state.gateClin }),
@@ -5587,7 +5593,7 @@ class Component extends DCLogic {
       gateOff: !ticked, gateBtnBg: ticked ? accent : 'var(--disabled)', gateBtnFg: ticked ? '#FFFFFF' : 'var(--muted)',
       gateBtn: T('I agree. Show me the body'), gateVer: T('Terms version') + ' ' + TERMS_VERSION,
       gateToggle: () => this.setState({ gateTick: !this.state.gateTick }),
-      // One tick confirms all three statements. A new visitor goes straight to the body: the intro page's points are on this screen.
+      // A new visitor goes straight to the body: the intro page's points are on this screen.
       gateAccept: () => { if (!ticked) return; const first = !this.state.introDone; this.setState(Object.assign({ termsVersion: TERMS_VERSION, termsAcceptedAt: new Date().toISOString(), termsAdult: true, termsRole: PILOT_PHASE === 'clinicians' ? 'clinician' : '', gateTick: false, gateAdult: false, gateClin: false }, first ? { introAgree: true, introDone: true, screen: 'find', afterProfile: 'find', spot: null, regionId: null, confirmed: false, spotZoom: null } : {})); },
       rfAlertOn: !!rf,
       rfHead: now911 ? T('Call 911 now') : T('Call 811 today'),
