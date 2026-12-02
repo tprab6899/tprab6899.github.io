@@ -4287,8 +4287,15 @@ class Component extends DCLogic {
     const actName = (x) => String(x).replace(/\s*\(.*\)\s*$/, '').trim();
     const lastWeek = recentDays.filter((d) => isoT(lastE) - Date.parse(d + 'T12:00:00') < 7 * dayMs);
     const restWeek = lastWeek.length >= 5 ? lastWeek.filter((d) => isRest(dayAct[d])).length : null;
-    const actCount = {}; recentDays.forEach((d) => { const x = dayAct[d]; if (!noAct(x)) String(x).split(' + ').forEach((part) => { part = actName(part); if (part) actCount[part] = (actCount[part] || 0) + 1; }); });
+    const actCount = {}; recentDays.forEach((d) => { const x = dayAct[d]; if (!noAct(x)) String(x).split(' + ').forEach((part) => { part = actName(part); if (part && !isRest(part)) actCount[part] = (actCount[part] || 0) + 1; }); });
     const acts = Object.keys(actCount).sort((x, y) => actCount[y] - actCount[x]);
+    // "Worse after": activities whose days average at least 1 point more pain than the days without them.
+    const dayPain = {}; focus.forEach((e) => { if (e.iso && typeof e.pain === 'number') dayPain[e.iso] = Math.max(dayPain[e.iso] == null ? -1 : dayPain[e.iso], e.pain); });
+    const painDays = recentDays.filter((d) => dayPain[d] != null);
+    const hasPart = (d, nm) => !noAct(dayAct[d]) && String(dayAct[d]).split(' + ').map(actName).indexOf(nm) >= 0;
+    const avgOf = (ds) => (ds.length ? ds.reduce((t, d) => t + dayPain[d], 0) / ds.length : null);
+    const worseActs = acts.map((nm) => { const w = painDays.filter((d) => hasPart(d, nm)), wo = painDays.filter((d) => !hasPart(d, nm)); const a1 = avgOf(w), a0 = avgOf(wo); return { nm, diff: a1 != null && a0 != null ? a1 - a0 : null }; })
+      .filter((x) => x.diff != null && x.diff >= 1).sort((x, y) => y.diff - x.diff).map((x) => x.nm);
     const firstP = focus.length ? focus[0].pain : null;
     const steady = focus.length >= 2 && focus.every((e) => e.pain === firstP);
     const qgStats = [
@@ -4330,7 +4337,7 @@ class Component extends DCLogic {
     const lastLd = ldLog.reduce((m, e) => (e.iso > m ? e.iso : m), '');
     const wkEnd = [lastE && lastE.iso ? lastE.iso : '', lastLd].sort().pop();
     const wkDays = []; if (wkEnd) { const end = Date.parse(wkEnd + 'T12:00:00'); for (let k = 6; k >= 0; k--) { const d = new Date(end - k * dayMs); wkDays.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } }
-    const wkParts = (d) => { const out = dayAct[d] && !noAct(dayAct[d]) ? String(dayAct[d]).split(' + ').map(actName).filter(Boolean) : [];
+    const wkParts = (d) => { const out = dayAct[d] && !noAct(dayAct[d]) ? String(dayAct[d]).split(' + ').map(actName).filter((x) => x && !isRest(x)) : [];
       ldLog.filter((e) => e.iso === d).forEach((e) => { const n = ldName(e.act); if (out.indexOf(n) < 0) out.push(n); }); return out; };
     const wkKnown = wkDays.filter((d) => dayAct[d] || ldLog.some((e) => e.iso === d)).length;
     const wkNames = []; wkDays.forEach((d) => wkParts(d).forEach((p) => { if (wkNames.indexOf(p) < 0) wkNames.push(p); }));
@@ -4393,7 +4400,7 @@ class Component extends DCLogic {
       spotList: qgPins.length ? qgPins.map((p) => ({ label: p.label, layer: '', pain: p.pain })) : spotRows,
       keyPoints: [
         pairSpot && chartSame ? T('Same on both sides') + (spanDays >= 2 ? ', ' + T('every check-in for') + ' ' + spanDays + ' ' + T('days') : '') : '',
-        acts.length ? T('Worse after') + ': ' + acts.slice(0, 3).map((x) => T(x).replace(/\s*\(.*\)\s*$/, '').toLowerCase()).join(', ') : '',
+        worseActs.length ? T('Worse after') + ': ' + worseActs.slice(0, 3).map((x) => T(x).replace(/\s*\(.*\)\s*$/, '').toLowerCase()).join(', ') : '',
         wkKnown >= 4 ? T('Load') + ': ' + sessions + ' ' + T('activities in the last week') + (restWeek != null ? ', ' + restWeek + ' ' + T('rest days') : '') : '',
         relTx.length ? T('Relief') + ': ' + relTx.map((t) => T(t.what).replace(/\s*\(.*\)\s*$/, '') + ' ' + T(reliefOf(t.relief)[1]).toLowerCase()).slice(0, 3).join('; ') : '',
         durTxt && durTxt !== '—' ? T('Duration') + ': ' + durTxt : ''
