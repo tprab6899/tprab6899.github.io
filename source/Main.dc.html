@@ -1733,26 +1733,39 @@ button{font-family:inherit}
         <sc-for list="{{rpTx}}" as="rt" hint-placeholder-count="2"><p style="margin: 0; font-size: 13px"><strong>{{rt.date}}</strong> · {{rt.what}} · {{rt.helped}}</p></sc-for>
         <sc-if value="{{rpNoTx}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: var(--muted)">{{t.rpNone}}</p></sc-if>
         </section>
-      <section aria-labelledby="sh-h" style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-        <h2 id="sh-h" style="margin: 0; font-size: 16px; font-weight: 800">{{shH}}</h2>
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink2)">{{shP}}</p>
-        <sc-if value="{{shOff}}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-size: 13px; font-weight: 800">{{shWhatLbl}}</p>
-          <sc-for list="{{shOpts}}" as="so" hint-placeholder-count="4">
-            <div style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; color: var(--ink); font-size: 14px">
-              <button type="button" role="checkbox" aria-checked="{{so.on}}" aria-label="{{so.label}}" onClick="{{so.toggle}}" style="flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px; box-sizing: border-box; border: 2px solid {{so.bd}}; background: {{so.bg}}; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin: 0; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{so.tk}}"><path d="M5 12l5 5 9-10"></path></svg></button>
-              <span>{{so.label}}</span>
-              </div>
-            </sc-for>
-          <button type="button" onClick="{{shCreate}}" style="min-height: 46px; border-radius: 14px; border: 1px solid {{accent}}; background: var(--tealsoft); color: var(--tealtext); font-size: 15px; font-weight: 800; cursor: pointer">{{shCreateText}}</button>
-          </sc-if>
-        <sc-if value="{{shOn}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--soft); font-size: 15px; font-weight: 800; word-break: break-all">{{shLink}}</p>
-          <p style="margin: 0; font-size: 12px; color: var(--muted)">{{shExpires}}</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <button type="button" onClick="{{shCopy}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer; border: 0; background: {{accent}}; color: #FFFFFF">{{shCopyText}}</button>
-            <button type="button" onClick="{{shStop}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer; border: 1px solid #B3261E; background: var(--card); color: #B3261E">{{shStopText}}</button>
+      <section aria-labelledby="mp-h" style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <h2 id="mp-h" style="margin: 0; font-size: 16px; font-weight: 800">{{mpH}}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink2)">{{mpP}}</p>
+        <sc-if value="{{mpClinicOn}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--tealsoft)">
+            <p style="margin: 0; font-size: 14px; line-height: 1.35; color: var(--tealtext)"><strong>{{mpClinicName}}</strong><br><span style="font-size: 12px">{{mpClinicFrom}}</span></p>
+            <button type="button" onClick="{{mpClinicClear}}" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer">{{mpClinicClearTxt}}</button>
             </div>
+          <sc-if value="{{mpListOn}}" hint-placeholder-val="{{ false }}">
+            <p id="mp-pick" style="margin: 0; font-size: 13px; font-weight: 800; color: var(--ink)">{{mpPickLbl}}</p>
+            <div role="group" aria-labelledby="mp-pick" style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{mpList}}" as="mq" hint-placeholder-count="2">
+                <button type="button" aria-pressed="{{mq.pressed}}" onClick="{{mq.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: {{mq.border}}; background: {{mq.bg}}; color: {{mq.fg}}; font-size: 14px; font-weight: 700; cursor: pointer">{{mq.name}}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+          <sc-if value="{{mpNoList}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 13px; color: var(--muted)">{{mpNoListTxt}}</p>
+            </sc-if>
+          </sc-if>
+        <label for="mp-name" style="margin: 0; font-size: 13px; font-weight: 800; color: var(--ink)">{{mpNameLbl}}</label>
+        <input id="mp-name" type="text" autocomplete="off" value="{{mpName}}" onChange="{{mpSetName}}" placeholder="{{mpNamePh}}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: inherit; font-size: 15px">
+        <label for="mp-clinic" style="margin: 0; font-size: 13px; font-weight: 800; color: var(--ink)">{{mpClinicLbl}}</label>
+        <input id="mp-clinic" type="text" autocomplete="off" value="{{mpClinic}}" onChange="{{mpSetClinic}}" placeholder="{{mpClinicPh}}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: inherit; font-size: 15px">
+        <label for="mp-email" style="margin: 0; font-size: 13px; font-weight: 800; color: var(--ink)">{{mpEmailLbl}}</label>
+        <input id="mp-email" type="email" inputmode="email" autocomplete="off" value="{{mpEmail}}" onChange="{{mpSetEmail}}" placeholder="{{mpEmailPh}}" aria-describedby="mp-hint" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: inherit; font-size: 15px">
+        <sc-if value="{{mpEmailBad}}" hint-placeholder-val="{{ false }}">
+          <p role="alert" style="margin: 0; font-size: 12px; font-weight: 700; color: var(--dangertext)">{{mpEmailBadTxt}}</p>
+          </sc-if>
+        <button type="button" disabled="{{mpBtnOff}}" onClick="{{mpSend}}" style="margin-top: 4px; min-height: 50px; border-radius: 14px; border: 0; background: {{mpBtnBg}}; color: {{mpBtnFg}}; font-size: 16px; font-weight: 800; cursor: pointer">{{mpBtnTxt}}</button>
+        <p id="mp-hint" style="margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted)">{{mpHint}}</p>
+        <sc-if value="{{mpSentOn}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 12px; font-weight: 700; color: var(--oktext)">{{mpSentTxt}}</p>
           </sc-if>
         </section>
       <p style="margin: 0; font-size: 11.5px; color: var(--muted)">{{t.rpFoot}}</p>
@@ -3902,6 +3915,8 @@ Object.assign(FR, {'Each row is a check-in from my PainMap diary. Days without a
 Object.assign(FR, {'For chest pain, trouble breathing, sudden weakness or a serious injury, don’t use the app.': 'En cas de douleur à la poitrine, de difficulté à respirer, de faiblesse soudaine ou de blessure grave, n’utilisez pas l’application.', 'PainMap shows conditions that match what you describe, as questions to ask your clinician. Only a doctor, nurse or physiotherapist can diagnose you.': 'PainMap montre des problèmes qui correspondent à ce que vous décrivez, comme questions à poser à votre clinicien. Seul un médecin, une infirmière ou un physiothérapeute peut poser un diagnostic.', 'What you enter stays on this phone. It is private and never sold. You can back it up or delete it in Settings.': 'Ce que vous entrez reste sur ce téléphone. C’est privé et jamais vendu. Vous pouvez le sauvegarder ou le supprimer dans les Réglages.', 'Tick to confirm:': 'Cochez pour confirmer :', 'I understand the points above': 'Je comprends les points ci-dessus', 'I agree. Show me the body': 'J’accepte. Montrez-moi le corps', 'Close tips': 'Fermer les conseils', 'These close when you touch the body.': 'Ils se ferment quand vous touchez le corps.'});
 Object.assign(FR, {'Last 7 days': '7 derniers jours', 'sessions': 'séances', 'load': 'charge', 'Entered later from memory, not on the day:': 'Entrées plus tard de mémoire, pas le jour même :'});
 Object.assign(FR, {'For my physiotherapist to fill in': 'À remplir par mon physiothérapeute'});
+Object.assign(FR, {'Your PDF is ready. Tap “Open the share menu”.': 'Votre PDF est prêt. Touchez « Ouvrir le menu de partage ».', 'Could not make the PDF on this phone. Use “Export as PDF” instead.': 'Impossible de créer le PDF sur ce téléphone. Utilisez plutôt « Exporter en PDF ».', 'Your report changed. Tap “Send to my physio” again.': 'Votre rapport a changé. Touchez de nouveau « Envoyer à mon physio ».', 'My PainMap report': 'Mon rapport PainMap', 'Hi': 'Bonjour', 'Here is my PainMap report for my next appointment.': 'Voici mon rapport PainMap pour mon prochain rendez-vous.', 'Shared. If you chose email, paste your physio’s address in the To line.': 'Partagé. Si vous avez choisi le courriel, collez l’adresse de votre physio dans le champ À.', 'Shared.': 'Partagé.', 'Could not open the share menu. Use “Export as PDF” instead.': 'Impossible d’ouvrir le menu de partage. Utilisez plutôt « Exporter en PDF ».', '(The PDF is attached.)': '(Le PDF est en pièce jointe.)', 'PDF saved. Attach it to the email that just opened.': 'PDF enregistré. Joignez-le au courriel qui vient de s’ouvrir.', 'PDF saved to your downloads.': 'PDF enregistré dans vos téléchargements.', 'For': 'Pour', 'My physio': 'Mon physio', 'Who gets your report? Tap Send and your phone makes the PDF and opens its share menu, so you can email it. PainMap never sees or keeps it.': 'Qui reçoit votre rapport? Touchez Envoyer : votre téléphone crée le PDF et ouvre son menu de partage pour que vous puissiez l’envoyer par courriel. PainMap ne le voit ni ne le garde jamais.', 'From your clinic’s QR code': 'D’après le code QR de votre clinique', 'Not my clinic': 'Pas ma clinique', 'This clinic hasn’t listed its physios yet. Type yours in below.': 'Cette clinique n’a pas encore inscrit ses physios. Entrez le vôtre ci-dessous.', 'Who’s your physio?': 'Qui est votre physio?', 'Physio’s name': 'Nom du physio', 'For example: Alex Chen': 'Par exemple : Alex Chen', 'Clinic': 'Clinique', 'For example: Leaside Sports Medicine': 'Par exemple : Leaside Sports Medicine', 'Their email (optional)': 'Son courriel (facultatif)', 'That email doesn’t look complete. Check it, or leave it empty.': 'Ce courriel semble incomplet. Vérifiez-le ou laissez-le vide.', 'Making the PDF…': 'Création du PDF…', 'Open the share menu': 'Ouvrir le menu de partage', 'Send to my physio': 'Envoyer à mon physio', 'Your report is empty so far. Save a check-in first.': 'Votre rapport est vide pour l’instant. Enregistrez d’abord un suivi.', 'Tapping copies your physio’s email, so you can paste it into the To line.': 'Toucher copie le courriel de votre physio pour que vous puissiez le coller dans le champ À.', 'Pick email, messages or another app in the menu.': 'Choisissez le courriel, les messages ou une autre application dans le menu.', 'Two taps: the first makes the PDF on your phone (a few seconds), the second opens your phone’s share menu.': 'Deux touches : la première crée le PDF sur votre téléphone (quelques secondes), la deuxième ouvre le menu de partage.', 'Last sent from this phone:': 'Dernier envoi depuis ce téléphone :'});
+Object.assign(FR, {'PainMap report': 'Rapport PainMap'});
 Object.assign(FR, {'Pilot version': 'Version pilote', 'Pilot version:': 'Version pilote :', 'please report anything confusing to': 'signalez tout ce qui n’est pas clair à', 'Safety': 'Sécurité', 'Not medical advice': 'Pas un avis médical', 'Emergency': 'Urgence', 'Health advice': 'Conseils santé', 'Privacy': 'Confidentialité', 'Before you use PainMap': 'Avant d’utiliser PainMap', 'PainMap is not a diagnosis or medical advice.': 'PainMap n’est ni un diagnostic ni un avis médical.', 'For severe, sudden or worsening pain, see a health professional or call 811.': 'Pour une douleur intense, soudaine ou qui s’aggrave, consultez un professionnel de la santé ou composez le 811.', 'In an emergency, call 911.': 'En cas d’urgence, composez le 911.', 'PainMap helps you describe and track your pain. Only a doctor, nurse or physiotherapist can diagnose it.': 'PainMap vous aide à décrire et à suivre votre douleur. Seul un médecin, une infirmière ou un physiothérapeute peut la diagnostiquer.', 'What you enter stays on this phone. You can back it up or delete it in Settings.': 'Ce que vous entrez reste sur ce téléphone. Vous pouvez le sauvegarder ou le supprimer dans les Réglages.', 'This is a pilot version, so some things may change or not work yet.': 'Ceci est une version pilote : certaines choses peuvent changer ou ne pas encore fonctionner.', 'Read what PainMap collects (privacy)': 'Ce que PainMap recueille (confidentialité)', 'I understand': 'Je comprends', 'Continue': 'Continuer', 'Terms version': 'Version des conditions', 'Call 911 now': 'Composez le 911 maintenant', 'Call 811 today': 'Appelez le 811 aujourd’hui', 'You ticked a warning sign:': 'Vous avez coché un signe d’alerte :', 'This can be an emergency. Call 911 or go to the nearest emergency department now.': 'Cela peut être une urgence. Composez le 911 ou rendez-vous à l’urgence la plus proche maintenant.', 'This should be checked by a health professional today. Call 811 to talk to a nurse, or see a doctor.': 'Un professionnel de la santé devrait vérifier cela aujourd’hui. Appelez le 811 pour parler à une infirmière, ou consultez un médecin.', 'PainMap cannot check warning signs. Please get care before you keep tracking.': 'PainMap ne peut pas évaluer les signes d’alerte. Obtenez des soins avant de continuer le suivi.', 'Call 911': 'Composer le 911', 'Call 811 (health advice)': 'Appeler le 811 (conseils santé)', 'I understand. Go back': 'Je comprends. Retour', 'Restore from a backup': 'Restaurer une sauvegarde', 'Your data is only on this phone. Save a backup file before you switch phones or clear your browser, then restore it on the new phone.': 'Vos données sont seulement sur ce téléphone. Enregistrez une sauvegarde avant de changer de téléphone ou de vider votre navigateur, puis restaurez-la sur le nouveau téléphone.', 'That file is not a PainMap backup': 'Ce fichier n’est pas une sauvegarde PainMap', 'Backup restored': 'Sauvegarde restaurée', 'Backup file saved': 'Fichier de sauvegarde enregistré', 'Could not save a backup on this browser': 'Impossible d’enregistrer une sauvegarde dans ce navigateur', 'Back up my data (save a file)': 'Sauvegarder mes données (enregistrer un fichier)', 'This deletes everything PainMap has saved on this phone: your diary, spots, treatments, plans and settings. This can’t be undone.': 'Cela supprime tout ce que PainMap a enregistré sur ce téléphone : journal, points, traitements, plans et réglages. C’est irréversible.', 'Chest pain': 'Douleur à la poitrine', 'I agree to PainMap storing my name, email and province to contact me about early access (required)': 'J’accepte que PainMap conserve mon prénom, mon courriel et ma province pour me contacter au sujet de l’accès anticipé (obligatoire)', 'If you’re under 18, ask a parent before signing up.': 'Si vous avez moins de 18 ans, demandez à un parent avant de vous inscrire.', 'We only use your details to email you about PainMap. Unsubscribe any time.': 'Nous utilisons vos renseignements seulement pour vous écrire au sujet de PainMap. Désabonnement en tout temps.', 'What we collect and how to delete it': 'Ce que nous recueillons et comment le supprimer', 'Created by the patient using PainMap. Not a diagnosis. Review with your health professional.': 'Créé par le patient avec PainMap. Pas un diagnostic. À revoir avec votre professionnel de la santé.'});
 Object.assign(FR, {'I’m 18 or older': 'J’ai 18 ans ou plus', 'I’m a health professional testing PainMap. I won’t use it with patients yet.': 'Je suis un professionnel de la santé qui teste PainMap. Je ne l’utiliserai pas encore avec des patients.', 'During this first pilot phase, PainMap is only for clinicians testing it themselves. Patients come later, once a clinician has checked the content.': 'Pendant cette première phase pilote, PainMap est réservé aux cliniciens qui le testent eux-mêmes. Les patients viendront plus tard, une fois le contenu vérifié par un clinicien.', 'During the pilot, PainMap is for adults 18 and over': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus', 'I’m 18 or older (required)': 'J’ai 18 ans ou plus (obligatoire)', 'During the pilot, you must be 18 or older.': 'Pendant le projet pilote, vous devez avoir 18 ans ou plus.', 'During the pilot, PainMap is only for adults 18 and over. We do not knowingly collect information from anyone under 18.': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans.'});
 Object.assign(FR, {'Pain spots, answers, diary, load and symptom logs: saved on this phone only, to show your history and build your report.': 'Points de douleur, réponses, journal, charge et symptômes : enregistrés sur ce téléphone seulement, pour montrer votre historique et créer votre rapport.', 'Age and gender: saved on this phone only, to set up the body map.': 'Âge et genre : enregistrés sur ce téléphone seulement, pour adapter le corps.', 'Only the waitlist form sends anything to us: your first name, email and province, if you fill it in.': 'Seul le formulaire de la liste d’attente nous envoie quelque chose : votre prénom, votre courriel et votre province, si vous le remplissez.', 'Never collected: your location, contacts or photos. No usage stats, no advertising trackers. Never sold.': 'Jamais recueillis : votre position, vos contacts ou vos photos. Aucune statistique d’utilisation, aucun traceur publicitaire. Jamais vendus.', 'Your data stays on your phone. We never sell it.': 'Vos données restent sur votre téléphone. Nous ne les vendons jamais.', 'Read the full privacy page': 'Lire la page de confidentialité complète', 'Privacy': 'Confidentialité', 'Terms': 'Conditions', 'Read the full terms of use': 'Lire les conditions d’utilisation complètes'});
@@ -4686,6 +4701,7 @@ const LEGAL = {
     ['Where it goes and who sees it', 'Où ils vont et qui les voit', 'Waitlist details go to a private Google Sheet through Google’s form service. Only the PainMap team can open it. We use them only to email you about PainMap and early access, and never sell them or use them for advertising.', 'Ils sont envoyés dans une feuille Google privée, par le service de formulaires de Google. Seule l’équipe PainMap peut l’ouvrir. Nous les utilisons seulement pour vous écrire au sujet de PainMap et de l’accès anticipé, et ne les vendons jamais ni ne les utilisons pour la publicité.'],
     ['Other services your browser talks to', 'Autres services avec lesquels votre navigateur communique', '• Cloudflare Pages hosts the app. Like any website host, it may log your IP address when the page loads. An old address on GitHub Pages only forwards you to the app.~• Google Fonts provides the fonts. Your browser downloads them from Google, which can see your IP address.~The pilot doesn’t use analytics, advertising or tracking cookies.', '• Cloudflare Pages héberge l’application. Comme tout hébergeur, il peut enregistrer votre adresse IP au chargement de la page. Une ancienne adresse sur GitHub Pages ne fait que vous rediriger vers l’application.~• Google Fonts fournit les polices. Votre navigateur les télécharge chez Google, qui peut voir votre adresse IP.~La version pilote n’utilise ni statistiques, ni publicité, ni témoins de suivi.'],
     ['Reports you create', 'Les rapports que vous créez', 'Doctor reports and PDFs are made on your phone. You decide who to show or send them to.', 'Les rapports pour le médecin et les PDF sont créés sur votre téléphone. Vous décidez à qui les montrer ou les envoyer.'],
+    ['My physio and clinic QR codes', 'Mon physio et codes QR des cliniques', 'If you add your physio (name, clinic and, if you like, their email), it is saved on your phone only. Send to my physio makes the PDF on your phone and opens your phone’s share menu; it is sent from your own email or app, not through PainMap. A clinic’s QR code only tells the app which clinic’s list of physios to show; that list comes from the PainMap website and nothing about you is sent with it.', 'Si vous ajoutez votre physio (nom, clinique et, si vous le voulez, son courriel), c’est enregistré sur votre téléphone seulement. Envoyer à mon physio crée le PDF sur votre téléphone et ouvre son menu de partage; l’envoi se fait depuis votre propre courriel ou application, pas par PainMap. Le code QR d’une clinique indique seulement à l’application quelle liste de physios afficher; cette liste vient du site de PainMap et rien à votre sujet n’est envoyé avec elle.'],
     ['Adults only during the pilot', 'Adultes seulement pendant le projet pilote', 'During the pilot, PainMap and its waitlist are only for adults 18 and over. We don’t knowingly collect information from anyone under 18. In the first weeks, only clinicians use PainMap themselves, to check its content.', 'Pendant le projet pilote, PainMap et sa liste d’attente sont réservés aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans. Pendant les premières semaines, seuls des cliniciens utilisent PainMap eux-mêmes pour en vérifier le contenu.'],
     ['Getting your data deleted', 'Faire supprimer vos données', '• Data on your phone: Settings › Delete all my data removes it right away.~• Waitlist details: email painmapcanada@gmail.com and we’ll delete them within 30 days. You can also ask what we hold about you.', '• Données sur votre téléphone : Réglages › Supprimer toutes mes données les efface tout de suite.~• Renseignements de la liste d’attente : écrivez à painmapcanada@gmail.com et nous les supprimerons dans les 30 jours. Vous pouvez aussi demander ce que nous détenons à votre sujet.'],
     ['Questions', 'Questions', 'Email painmapcanada@gmail.com. You can also contact the Office of the Privacy Commissioner of Canada. Last updated: November 23, 2026.', 'Écrivez à painmapcanada@gmail.com. Vous pouvez aussi joindre le Commissariat à la protection de la vie privée du Canada. Dernière mise à jour : 23 novembre 2026.']
@@ -4818,7 +4834,7 @@ const planMuscles = (spot, type) => { const m = PLAN_MUSCLES.find((q) => q[0].te
 // third-party services and business details are for launch. Licences stay: the 3D models need their credits.
 const LEGAL_ORDER = ['privacy', 'terms', 'licences'];
 
-const PERSIST_KEYS = ["termsVersion", "termsAcceptedAt", "termsAdult", "termsRole", "loadLog", "stagePlan", "reactLog", "clinPlan", "howLong", "lang", "age", "sex", "profileSet", "introDone", "introAgree", "consentAsked", "termsOk", "analyticsOk", "marketingOk", "consentLog", "diary", "treatments", "txHidden", "txEdits", "diaryHidden", "diaryEdits", "hideSamples", "savedSpots", "plan", "planDone", "planSwap", "planChecks", "medReminders", "medNone", "reminderOn", "reminderTime", "reportNotes", "rpShowCauses", "guardianOk", "tutorialDone", "b3TourDone", "diarySpot", "ffiLog", "reportName"];
+const PERSIST_KEYS = ["termsVersion", "termsAcceptedAt", "termsAdult", "termsRole", "loadLog", "stagePlan", "reactLog", "clinPlan", "howLong", "lang", "age", "sex", "profileSet", "introDone", "introAgree", "consentAsked", "termsOk", "analyticsOk", "marketingOk", "consentLog", "diary", "treatments", "txHidden", "txEdits", "diaryHidden", "diaryEdits", "hideSamples", "savedSpots", "plan", "planDone", "planSwap", "planChecks", "medReminders", "medNone", "reminderOn", "reminderTime", "reportNotes", "rpShowCauses", "guardianOk", "tutorialDone", "b3TourDone", "diarySpot", "ffiLog", "reportName", "clinicSlug", "myPhysio", "physioSentAt"];
 // Printable report: the same 3-page layout as the physio PDF (quick guide, visual summary, daily log), built from
 // anyone's entries. D holds plain data from reportVals; T translates. Returns a complete HTML document.
 const PDF_ESC = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -5069,7 +5085,7 @@ class Component extends DCLogic {
       savedSpots: [], checkTags: [], checkNote: '', checkMore: false, ffiLog: [], ffiAns: {}, treatments: [], txWhat: 'Ice', txHelped: 'yes', txRelief: '', txEdRelief: '', txDate: '', txHidden: [], txDelAsk: null, txEdits: {}, txEditKey: null, txEdWhat: 'Ice', txEdHelped: 'yes', diaryHidden: [], diaryDelAsk: null, diaryEdits: {}, diaryEditKey: null, editPain: 0, editTags: [], editNote: '',
       reminderOn: false, reminderTime: '19:00', units: 'cm', heightCm: 170, bigText: false, reduceMotion: false, theme: 'system',
       termsVersion: '', termsAcceptedAt: '', termsAdult: false, termsRole: '', gateTick: false, gateAdult: false, gateClin: false, rfAlert: null,
-      deleteAsk: false, delAcctAsk: false, tutorialDone: false, reportNotes: '', reportName: '', reportFrom: 'diary', rpShowCauses: false, doctorFrom: 'report', introDone: false, introAgree: false, consentAsked: false, crashOk: false, consentLog: [], legalDoc: 'privacy', legalFrom: 'settings', delEmail: '', delScope: 'all', precise: null, from360: 'find', b3Angle: 25, b3Layer: 'muscle', b3Names: true, b3Pin: null, b3Focus: null, b3Ready: false, b3Err: false, b3Prog: 0, termsOk: false, analyticsOk: false, marketingOk: false, notifAsk: false, notifAllowed: false, fbOpen: null, fbText: '', fbDevice: true, sourcesFrom: 'settings', allLabels: false, hideSamples: false, profilePromptOff: false, showRate: false, guardianOk: false, account: null, accountEmail: '', accountFrom: 'settings', settingsFrom: 'find',
+      deleteAsk: false, delAcctAsk: false, tutorialDone: false, reportNotes: '', reportName: '', clinicSlug: '', clinicDir: null, myPhysio: { name: '', clinic: '', email: '' }, physioSentAt: '', mpBusy: false, mpReady: false, reportFrom: 'diary', rpShowCauses: false, doctorFrom: 'report', introDone: false, introAgree: false, consentAsked: false, crashOk: false, consentLog: [], legalDoc: 'privacy', legalFrom: 'settings', delEmail: '', delScope: 'all', precise: null, from360: 'find', b3Angle: 25, b3Layer: 'muscle', b3Names: true, b3Pin: null, b3Focus: null, b3Ready: false, b3Err: false, b3Prog: 0, termsOk: false, analyticsOk: false, marketingOk: false, notifAsk: false, notifAllowed: false, fbOpen: null, fbText: '', fbDevice: true, sourcesFrom: 'settings', allLabels: false, hideSamples: false, profilePromptOff: false, showRate: false, guardianOk: false, account: null, accountEmail: '', accountFrom: 'settings', settingsFrom: 'find',
       postal: '', clinType: null, telehealthOnly: false, demoOpen: {}, planSwap: {}, swapOpen: {}, wl: WL_EMPTY, wlFrom: 'find',
       planChecks: {}, b3TourDone: false, b3TourStep: 0, exTimer: null, healthOn: false, healthAsk: false, medReminders: [], medNone: null, medWhat: 'Ibuprofen (Advil)', medTime: '08:00', medEvery: 'daily', shareOn: false, shareCode: '', shareWhat: { spots: true, diary: true, tx: true, plan: true }
     };
@@ -5164,8 +5180,22 @@ class Component extends DCLogic {
         this.importNote = ((json.diary || []).length + (json.treatments || []).length) + ' entries added to your diary';
       }
     } catch (e) { this.importNote = null; }
+    // Clinic QR codes open /?clinic=<name>. The app keeps the name on this phone to show that clinic's physios.
+    try {
+      const c = new URLSearchParams(window.location.search).get('clinic');
+      if (c && /^[a-z0-9-]{1,60}$/.test(c)) { patch.clinicSlug = c; window.history.replaceState(null, '', window.location.pathname); }
+    } catch (e) {}
     if (Object.keys(patch).length) this.setState(patch);
     if (this.importNote) this.flash(this.importNote);
+    if (patch.clinicSlug) this.loadClinics();
+  }
+  // The clinic list (clinics.json) comes from this same website; nothing is sent with the request.
+  loadClinics() {
+    if (this.clinicsLoading) return;
+    this.clinicsLoading = true;
+    try {
+      fetch('clinics.json', { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).then((j) => { if (j && j.clinics) this.setState({ clinicDir: j }); }).catch(() => {}).then(() => { this.clinicsLoading = false; });
+    } catch (e) { this.clinicsLoading = false; }
   }
   componentDidUpdate() {
     this.sync3D();
@@ -5213,6 +5243,54 @@ class Component extends DCLogic {
     } catch (e) {}
   }
 
+  // "Send to my physio", first tap: make the PDF on this phone. Phones only open the share menu
+  // right after a tap, so sharing is a second tap once the PDF is ready.
+  makePhysioPdf() {
+    const T = (en) => tr(en, this.state.lang);
+    const html = this.lastPdfHtml;
+    if (!html) { this.flash(T('Nothing to share yet. Mark where it hurts or save a diary check-in first.')); return; }
+    this.setState({ mpBusy: true, mpReady: false });
+    const load = () => (window.pmMakePdf ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'vendor/pm-pdf.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }));
+    load().then(() => window.pmLoadPdfLibs('')).then(() => window.pmMakePdf(html)).then((blob) => {
+      this.mpBlob = blob; this.mpHtml = html;
+      this.setState({ mpBusy: false, mpReady: true });
+      this.flash(T('Your PDF is ready. Tap “Open the share menu”.'));
+    }).catch(() => {
+      this.setState({ mpBusy: false });
+      this.flash(T('Could not make the PDF on this phone. Use “Export as PDF” instead.'));
+    });
+  }
+  // Second tap: the phone's share menu with the PDF (email, messages, AirDrop...). The physio's email is
+  // copied so it can be pasted in. On a computer without a share menu: save the PDF and open an email.
+  sharePhysioPdf() {
+    const T = (en) => tr(en, this.state.lang);
+    const ph = this.state.myPhysio || {};
+    const email = (ph.email || '').trim().replace(/[^\w.@+-]/g, '');
+    if (!this.mpBlob || this.lastPdfHtml !== this.mpHtml) { this.setState({ mpReady: false }); this.flash(T('Your report changed. Tap “Send to my physio” again.')); return; }
+    const who = (this.state.reportName || '').trim();
+    const day = new Date();
+    const iso = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0');
+    const fname = (T('PainMap report') + (who ? ' - ' + who : '') + ' - ' + iso).replace(/[\\/:*?"<>|]/g, '') + '.pdf';
+    const subject = T('My PainMap report') + (who ? ' – ' + who : '');
+    const body = (ph.name ? T('Hi') + ' ' + ph.name.trim() + ',\n\n' : '') + T('Here is my PainMap report for my next appointment.') + (who ? '\n\n' + who : '');
+    const sent = () => this.setState({ physioSentAt: new Date().toISOString(), mpReady: false });
+    if (email) { try { navigator.clipboard.writeText(email).catch(() => {}); } catch (e) {} }
+    let file = null;
+    try { file = new File([this.mpBlob], fname, { type: 'application/pdf' }); } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: subject, text: body }).then(() => {
+        sent(); this.flash(email ? T('Shared. If you chose email, paste your physio’s address in the To line.') : T('Shared.'));
+      }).catch((e) => { if (!e || e.name !== 'AbortError') this.flash(T('Could not open the share menu. Use “Export as PDF” instead.')); });
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(this.mpBlob); a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    if (email) { try { window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body + '\n\n' + T('(The PDF is attached.)')); } catch (e) {} }
+    sent();
+    this.flash(email ? T('PDF saved. Attach it to the email that just opened.') : T('PDF saved to your downloads.'));
+  }
   exportPdf() {
     const html = this.lastPdfHtml;
     const T = (en) => tr(en, this.state.lang);
@@ -6395,7 +6473,7 @@ class Component extends DCLogic {
         const FOOT = { arch: ['under the arch', 'sous la voûte'], heel: ['at the heel', 'au talon'] };
         if (FOOT[base]) return (s.lang === 'fr' ? 'Les deux pieds, ' + FOOT[base][1] : 'Both feet, ' + FOOT[base][0]);
         return s.lang === 'fr' ? T('Pain') + ' : ' + lc1(whereTxt) : whereTxt + ' ' + T('pain').toLowerCase(); })(),
-      subline: T('Prepared') + ' ' + new Date().toLocaleDateString(pdfLoc, { year: 'numeric', month: 'long', day: 'numeric' }) + ' · ' + T('From my own PainMap entries') + ' · ' + T('Visual summary on page 2 · Daily log on page 3') + ' · ' + T('Load and symptoms on page 4'),
+      subline: T('Prepared') + ' ' + new Date().toLocaleDateString(pdfLoc, { year: 'numeric', month: 'long', day: 'numeric' }) + (function () { const ph = s.myPhysio || {}; const dir = s.clinicDir && s.clinicDir.clinics; const c = dir && s.clinicSlug ? dir[s.clinicSlug] : null; const f = [(ph.name || '').trim(), (ph.clinic || '').trim() || (c ? c.name : '')].filter(Boolean).join(', '); return f ? ' · ' + T('For') + ' ' + f : ''; })() + ' · ' + T('From my own PainMap entries') + ' · ' + T('Visual summary on page 2 · Daily log on page 3') + ' · ' + T('Load and symptoms on page 4'),
       age: s.age ? String(s.age) : '—', areaShort: whereTxt || '—', duration: durTxt,
       stats: pdfStats, lines: qgLines,
       painRows: painRows.map((r) => [r[0], r[1]]),
@@ -6425,11 +6503,41 @@ class Component extends DCLogic {
       logRange: pdfShort(pdfDays(31)[0]) + ' – ' + pdfShort(pdfEnd),
       question: (s.reportNotes || '').trim(),
       name: (s.reportName || '').trim(),
+      forPhysio: (() => { const ph = s.myPhysio || {}; const dir = s.clinicDir && s.clinicDir.clinics; const c = dir && s.clinicSlug ? dir[s.clinicSlug] : null; const cl = (ph.clinic || '').trim() || (c ? c.name : ''); return [(ph.name || '').trim(), cl].filter(Boolean).join(', '); })(),
       load: loadCalc(s, T, pdfLoc)
     };
     const rpPdfHtml = sumRows.length > 0 ? buildReportHtml(pdfD, T) : '';
     this.lastPdfHtml = rpPdfHtml;
+    // My physio: chosen from the clinic's list (QR code) or typed in. Kept on this phone only.
+    const mpDirC = s.clinicDir && s.clinicDir.clinics && s.clinicSlug ? s.clinicDir.clinics[s.clinicSlug] : null;
+    const mpPh = s.myPhysio || { name: '', clinic: '', email: '' };
+    const mpMail = (mpPh.email || '').trim();
+    const mpMailBad = mpMail !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mpMail);
+    const mpSet = (k, max) => (e) => { const v = String(e.target.value || '').slice(0, max); this.setState((st) => ({ myPhysio: Object.assign({ name: '', clinic: '', email: '' }, st.myPhysio, { [k]: v }), mpReady: false })); };
+    const mpOff = !rpPdfHtml || s.mpBusy || mpMailBad;
+    const mpAccent = this.props.accent ?? '#0F6B6E';
+    const mpSentDate = s.physioSentAt ? new Date(s.physioSentAt).toLocaleDateString(s.lang === 'fr' ? 'fr-CA' : 'en-CA', { month: 'long', day: 'numeric' }) : '';
+    const mpVals = {
+      mpH: T('My physio'),
+      mpP: T('Who gets your report? Tap Send and your phone makes the PDF and opens its share menu, so you can email it. PainMap never sees or keeps it.'),
+      mpClinicOn: !!mpDirC, mpClinicName: mpDirC ? mpDirC.name : '', mpClinicFrom: T('From your clinic’s QR code'),
+      mpClinicClear: () => this.setState({ clinicSlug: '' }), mpClinicClearTxt: T('Not my clinic'),
+      mpListOn: !!(mpDirC && (mpDirC.physios || []).length), mpNoList: !!(mpDirC && !(mpDirC.physios || []).length),
+      mpNoListTxt: T('This clinic hasn’t listed its physios yet. Type yours in below.'),
+      mpPickLbl: T('Who’s your physio?'),
+      mpList: (mpDirC ? mpDirC.physios || [] : []).map((ph) => { const on = mpPh.name === ph.name && mpMail === (ph.email || ''); return { name: ph.name, pressed: on ? 'true' : 'false', bg: on ? 'var(--ink)' : 'var(--card)', fg: on ? 'var(--bg)' : 'var(--ink)', border: on ? '2px solid var(--ink)' : '1px solid var(--line)', pick: () => this.setState({ myPhysio: { name: ph.name || '', clinic: mpDirC.name || '', email: ph.email || '' }, mpReady: false }) }; }),
+      mpNameLbl: T('Physio’s name'), mpName: mpPh.name || '', mpSetName: mpSet('name', 80), mpNamePh: T('For example: Alex Chen'),
+      mpClinicLbl: T('Clinic'), mpClinic: mpPh.clinic || '', mpSetClinic: mpSet('clinic', 80), mpClinicPh: mpDirC ? mpDirC.name : T('For example: Leaside Sports Medicine'),
+      mpEmailLbl: T('Their email (optional)'), mpEmail: mpPh.email || '', mpSetEmail: mpSet('email', 120), mpEmailPh: 'name@clinic.ca',
+      mpEmailBad: mpMailBad, mpEmailBadTxt: T('That email doesn’t look complete. Check it, or leave it empty.'),
+      mpBtnOff: mpOff, mpBtnBg: mpOff ? 'var(--disabled)' : mpAccent, mpBtnFg: mpOff ? 'var(--muted)' : '#FFFFFF',
+      mpBtnTxt: s.mpBusy ? T('Making the PDF…') : s.mpReady ? T('Open the share menu') : T('Send to my physio'),
+      mpSend: () => (this.state.mpReady ? this.sharePhysioPdf() : this.makePhysioPdf()),
+      mpHint: !rpPdfHtml ? T('Your report is empty so far. Save a check-in first.') : s.mpReady ? (mpMail ? T('Tapping copies your physio’s email, so you can paste it into the To line.') : T('Pick email, messages or another app in the menu.')) : T('Two taps: the first makes the PDF on your phone (a few seconds), the second opens your phone’s share menu.'),
+      mpSentOn: !!s.physioSentAt, mpSentTxt: T('Last sent from this phone:') + ' ' + mpSentDate
+    };
     return {
+      ...mpVals,
       rpHowH: T('How long have you had this pain?'), rpHowSub: T('Shown on your doctor report.'),
       rpHowChips: DURATION.map((o) => ({ label: T(o[1]), pressed: s.howLong === o[0] ? 'true' : 'false', bg: s.howLong === o[0] ? 'var(--ink)' : 'var(--card)', fg: s.howLong === o[0] ? 'var(--bg)' : 'var(--ink)', border: s.howLong === o[0] ? '2px solid var(--ink)' : '1px solid var(--line)', pick: () => this.setState({ howLong: s.howLong === o[0] ? null : o[0], answers: Object.assign({}, s.answers, { duration: s.howLong === o[0] ? null : o[0] }) }) })),
       rpPdfHtml, rpPdfOn: !!rpPdfHtml, rpPdfOff: !rpPdfHtml, rpPdfEmpty: T('Nothing to show yet. Mark where it hurts on the body map or save a diary check-in, then come back here to see your report.'), rpPdfExport: () => this.exportPdf(), rpPdfBtn: T('Export as PDF'), rpPdfSub: T('This is exactly what your PDF looks like.'), rpPdfTitle: T('Printable report'),

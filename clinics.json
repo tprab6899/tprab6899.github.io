@@ -1,0 +1,77 @@
+{
+  "_how_to_edit": "One entry per clinic, keyed by the clinic's QR link name (painmapcanada.pages.dev/c/<key>). Add a physio only with their permission: {\"name\": \"Their name\", \"email\": \"where they want reports\"}. Everything here is public.",
+  "clinics": {
+    "eisenhauer-smith": {
+      "name": "Eisenhauer and Smith Physiotherapy",
+      "physios": []
+    },
+    "bloor-west-physio": {
+      "name": "Bloor West Physiotherapy",
+      "physios": []
+    },
+    "striowski": {
+      "name": "Striowski & Associates Physiotherapy",
+      "physios": []
+    },
+    "toronto-physio-danforth": {
+      "name": "Toronto Physiotherapy – Danforth",
+      "physios": []
+    },
+    "leaside-sports-med": {
+      "name": "Leaside Sports Medicine",
+      "physios": []
+    },
+    "momentum-sportmed": {
+      "name": "Momentum SportMed & Wellness",
+      "physios": []
+    },
+    "adelaide-west": {
+      "name": "Adelaide West Physiotherapy",
+      "physios": []
+    },
+    "st-george-physio": {
+      "name": "St. George Physiotherapy",
+      "physios": []
+    },
+    "physiodna": {
+      "name": "PhysioDNA",
+      "physios": []
+    },
+    "kinetica": {
+      "name": "Kinetica Health Group",
+      "physios": []
+    },
+    "sportsrehabto": {
+      "name": "SportsRehabTO – Bloor West & Ossington",
+      "physios": []
+    },
+    "ontario-performance-rehab": {
+      "name": "Ontario Performance Rehab",
+      "physios": []
+    },
+    "for-healths-sake": {
+      "name": "For Health's Sake – Leslieville",
+      "physios": []
+    },
+    "my-toronto-physio": {
+      "name": "My Toronto Physio",
+      "physios": []
+    },
+    "rebalance": {
+      "name": "Rebalance Sports Medicine",
+      "physios": []
+    },
+    "healthone": {
+      "name": "HealthOne – Downtown",
+      "physios": []
+    },
+    "focus-physio": {
+      "name": "Focus Physiotherapy",
+      "physios": []
+    },
+    "triangle-physio": {
+      "name": "Triangle Physiotherapy",
+      "physios": []
+    }
+  }
+}
