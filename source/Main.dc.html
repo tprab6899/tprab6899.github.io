@@ -208,38 +208,14 @@ button{font-family:inherit}
         </button>
       <h1 style="margin: 0; font-size: 20px; font-weight: 800">{{t.k12}}</h1>
       </div>
-    <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 14px">
-      <sc-if value="{{wlOn}}" hint-placeholder-val="{{ false }}">
-        <section style="background: var(--tealsoft); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-          <h2 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--tealtext)">{{wlCardH}}</h2>
-          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink2)">{{wlCardP}}</p>
-          <button type="button" onClick="{{openWaitlist}}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{wlTitle}}</button>
-          </section>
-        </sc-if>
-      <sc-if value="{{launchOn}}" hint-placeholder-val="{{ false }}">
-        <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-          <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{t.k13}}</h2>
-          <p style="margin: 0; font-size: 14px; color: var(--ink2)">{{accountText}}</p>
-          <button type="button" onClick="{{openAccount}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--tealtext); font-size: 14px; font-weight: 800; cursor: pointer">{{t.k14}}</button>
-          <button type="button" onClick="{{openPaywall}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: #2A2118; color: #F5D98B; font-size: 13px; font-weight: 800; cursor: pointer">{{premiumBadge}}</button>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <button type="button" onClick="{{restorePurchases}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer">{{t.lcRestore}}</button>
-            <button type="button" onClick="{{manageSub}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer">{{t.lcManage}}</button>
-            </div>
-          <sc-if value="{{noDelAcctAsk}}" hint-placeholder-val="{{ true }}">
-            <button type="button" onClick="{{askDelAcct}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--dangerline); background: var(--card); color: var(--dangertext); font-size: 14px; font-weight: 800; cursor: pointer">{{t.delAcct}}</button>
-            </sc-if>
-          <sc-if value="{{delAcctAsk}}" hint-placeholder-val="{{ false }}">
-            <div role="alertdialog" aria-labelledby="del-acct-h" style="padding: 12px; border-radius: 12px; background: var(--dangerbg); display: flex; flex-direction: column; gap: 10px">
-              <p id="del-acct-h" style="margin: 0; font-size: 14px; font-weight: 700; color: var(--dangertext)">{{t.delAcctWarn}}</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                <button type="button" onClick="{{confirmDelAcct}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #9A1B0B; color: #FFFFFF; font-size: 14px; font-weight: 800; cursor: pointer">{{t.delAcctYes}}</button>
-                <button type="button" onClick="{{cancelDelAcct}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer">{{t.k27}}</button>
-                </div>
-              </div>
-            </sc-if>
-          </section>
-        </sc-if>
+    <div id="st-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div role="tablist" aria-label="{{stListLabel}}" style="position: sticky; top: -8px; z-index: 5; margin: -2px -20px 0; padding: 8px 14px; background: var(--bg); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; border-bottom: 1px solid var(--line2)">
+        <sc-for list="{{stTabs}}" as="sx" hint-placeholder-count="4">
+          <button type="button" role="tab" id="{{sx.id}}" aria-selected="{{sx.sel}}" onClick="{{sx.pick}}" style="min-height: 44px; padding: 4px 4px; border-radius: 14px; border: {{sx.border}}; background: {{sx.bg}}; color: {{sx.fg}}; font-size: 13.5px; font-weight: 800; line-height: 1.15; cursor: pointer">{{sx.label}}</button>
+          </sc-for>
+        </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted)">{{stIntro}}</p>
+      <sc-if value="{{stYou}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{t.k15}}</h2>
         <p style="margin: 0; font-size: 14px; color: var(--ink2)">{{profileText}}</p>
@@ -278,6 +254,30 @@ button{font-family:inherit}
           </div>
         </section>
       <sc-if value="{{launchOn}}" hint-placeholder-val="{{ false }}">
+        <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{t.k13}}</h2>
+          <p style="margin: 0; font-size: 14px; color: var(--ink2)">{{accountText}}</p>
+          <button type="button" onClick="{{openAccount}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--tealtext); font-size: 14px; font-weight: 800; cursor: pointer">{{t.k14}}</button>
+          <button type="button" onClick="{{openPaywall}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: #2A2118; color: #F5D98B; font-size: 13px; font-weight: 800; cursor: pointer">{{premiumBadge}}</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" onClick="{{restorePurchases}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer">{{t.lcRestore}}</button>
+            <button type="button" onClick="{{manageSub}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer">{{t.lcManage}}</button>
+            </div>
+          <sc-if value="{{noDelAcctAsk}}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{askDelAcct}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--dangerline); background: var(--card); color: var(--dangertext); font-size: 14px; font-weight: 800; cursor: pointer">{{t.delAcct}}</button>
+            </sc-if>
+          <sc-if value="{{delAcctAsk}}" hint-placeholder-val="{{ false }}">
+            <div role="alertdialog" aria-labelledby="del-acct-h" style="padding: 12px; border-radius: 12px; background: var(--dangerbg); display: flex; flex-direction: column; gap: 10px">
+              <p id="del-acct-h" style="margin: 0; font-size: 14px; font-weight: 700; color: var(--dangertext)">{{t.delAcctWarn}}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <button type="button" onClick="{{confirmDelAcct}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #9A1B0B; color: #FFFFFF; font-size: 14px; font-weight: 800; cursor: pointer">{{t.delAcctYes}}</button>
+                <button type="button" onClick="{{cancelDelAcct}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer">{{t.k27}}</button>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+        </sc-if>
+      <sc-if value="{{launchOn}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{hlH}}</h2>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
@@ -299,6 +299,8 @@ button{font-family:inherit}
           </sc-if>
         </section>
         </sc-if>
+        </sc-if>
+      <sc-if value="{{stData}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{t.k21}}</h2>
         <h3 style="margin: 4px 0 0; font-size: 14px; font-weight: 800">{{t.collectH}}</h3>
@@ -323,6 +325,8 @@ button{font-family:inherit}
           </sc-if>
         <a href="{{privacyUrl}}" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 13px; font-weight: 800; color: var(--tealtext)">{{privFullTxt}}</a>
         </section>
+        </sc-if>
+      <sc-if value="{{stHelp}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{t.lcHelpH}}</h2>
         <sc-if value="{{fbClosed}}" hint-placeholder-val="{{ true }}">
@@ -346,13 +350,15 @@ button{font-family:inherit}
           </sc-if>
         <button type="button" onClick="{{openSources}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--tealtext); font-size: 14px; font-weight: 800; cursor: pointer">{{t.lcSourcesBtn}}</button>
         </section>
-      <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-        <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{lg.hubH}}</h2>
-        <p style="margin: 0; font-size: 13px; color: var(--ink2)">{{lg.hubP}}</p>
-        <sc-for list="{{legalLinks}}" as="ll" hint-placeholder-count="10">
-          <button type="button" onClick="{{ll.open}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line2); background: transparent; color: var(--ink); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer">{{ll.label}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-          </sc-for>
-        </section>
+      <sc-if value="{{wlOn}}" hint-placeholder-val="{{ false }}">
+        <section style="background: var(--tealsoft); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--tealtext)">{{wlCardH}}</h2>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink2)">{{wlCardP}}</p>
+          <button type="button" onClick="{{openWaitlist}}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{wlTitle}}</button>
+          </section>
+        </sc-if>
+        </sc-if>
+      <sc-if value="{{stAbout}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
         <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{t.k29}}</h2>
         <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink2)">{{t.k30}}</p>
@@ -365,6 +371,14 @@ button{font-family:inherit}
           <p style="margin: 6px 0 0; line-height: 1.5">{{t.a11yP}}</p>
           </details>
         </section>
+      <section style="background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{lg.hubH}}</h2>
+        <p style="margin: 0; font-size: 13px; color: var(--ink2)">{{lg.hubP}}</p>
+        <sc-for list="{{legalLinks}}" as="ll" hint-placeholder-count="10">
+          <button type="button" onClick="{{ll.open}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line2); background: transparent; color: var(--ink); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer">{{ll.label}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </sc-for>
+        </section>
+        </sc-if>
       </div>
     </sc-if>
   <sc-if value="{{on360}}" hint-placeholder-val="{{ false }}">
@@ -460,15 +474,6 @@ button{font-family:inherit}
           </div>
         <p style="position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-size: 11px; font-weight: 700; color: #4A3B30; pointer-events: none">{{t.b3Hint}}</p>
         </div>
-      <sc-if value="{{b3HasPin}}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{b3Choose}}" style="flex: 0 0 auto; width: 100%; min-height: 60px; padding: 8px 16px; border-radius: 16px; border: 0; background: {{coralBtn}}; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.22); text-align: left">
-          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-            <span style="font-size: 17px; font-weight: 800">{{t.b3Choose}}</span>
-            <span style="font-size: 13px; font-weight: 700; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b3PinLabel}}</span>
-            </span>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </button>
-        </sc-if>
       <section aria-live="polite" style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
         <sc-if value="{{b3NoPin}}" hint-placeholder-val="{{ true }}">
           <p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink2)">{{b3EmptyTxt}}</p>
@@ -4019,6 +4024,7 @@ Object.assign(FR, {'Log a session': 'Noter une séance', 'A workout, practice, r
 Object.assign(FR, {'Report sections': 'Sections du rapport', 'Send': 'Envoyer', 'Details': 'Détails', 'Preview': 'Aperçu', 'Send your report to your physio, or show it on your phone at the appointment.': 'Envoyez votre rapport à votre physio, ou montrez-le sur votre téléphone au rendez-vous.', 'What goes on your report: your name, how long you’ve had the pain, and your question.': 'Ce qui figure sur votre rapport : votre nom, depuis combien de temps vous avez mal, et votre question.', 'What your report shows. It updates as you log.': 'Ce que montre votre rapport. Il se met à jour à mesure que vous notez.'});
 Object.assign(FR, {'Steps': 'Étapes', 'Mark the spot': 'Marquer l’endroit', 'Answer questions': 'Répondre aux questions', 'Your summary': 'Votre résumé', 'Learn the body: tap any muscle, bone or organ to see what it is. To log your pain, use Find pain.': 'Découvrez le corps : touchez un muscle, un os ou un organe pour savoir ce que c’est. Pour noter votre douleur, utilisez Trouver la douleur.', 'Tap exactly where it hurts. Spin the body to reach the back or sides, or pick an area from the list below.': 'Touchez exactement où ça fait mal. Faites tourner le corps pour atteindre le dos ou les côtés, ou choisissez une zone dans la liste ci-dessous.', 'Body controls': 'Commandes du corps', 'Show': 'Afficher', 'Turn the body': 'Tourner le corps', 'Jump to': 'Aller à', 'Your pain': 'Votre douleur', 'What affects it': 'Ce qui l’influence', 'Safety check': 'Vérification de sécurité', 'For your visit': 'Pour votre rendez-vous', 'When to get care': 'Quand consulter', 'Next steps': 'Prochaines étapes', 'Summary': 'Résumé', 'Causes to ask about': 'Causes à demander'});
 Object.assign(FR, {'Tap any part of the body to see what it is. Spin it first to reach the back or sides.': 'Touchez une partie du corps pour savoir ce que c’est. Faites-le tourner d’abord pour atteindre le dos ou les côtés.'});
+Object.assign(FR, {'Settings sections': 'Sections des réglages', 'You': 'Vous', 'Your data': 'Vos données', 'Help': 'Aide', 'About': 'À propos', 'Your profile, language, how PainMap looks, and accessibility.': 'Votre profil, la langue, l’apparence de PainMap et l’accessibilité.', 'Everything you enter stays on this phone. Back it up, move it to a new phone, or delete it here.': 'Tout ce que vous entrez reste sur ce téléphone. Sauvegardez-le, transférez-le sur un nouveau téléphone ou supprimez-le ici.', 'Report a problem, send an idea, or see the medical sources PainMap uses.': 'Signalez un problème, proposez une idée ou consultez les sources médicales de PainMap.', 'About PainMap, what’s new, and the privacy policy, terms and licences.': 'À propos de PainMap, les nouveautés, ainsi que la politique de confidentialité, les conditions et les licences.'});
 Object.assign(FR, {'Pilot version': 'Version pilote', 'Pilot version:': 'Version pilote :', 'please report anything confusing to': 'signalez tout ce qui n’est pas clair à', 'Safety': 'Sécurité', 'Not medical advice': 'Pas un avis médical', 'Emergency': 'Urgence', 'Health advice': 'Conseils santé', 'Privacy': 'Confidentialité', 'Before you use PainMap': 'Avant d’utiliser PainMap', 'PainMap is not a diagnosis or medical advice.': 'PainMap n’est ni un diagnostic ni un avis médical.', 'For severe, sudden or worsening pain, see a health professional or call 811.': 'Pour une douleur intense, soudaine ou qui s’aggrave, consultez un professionnel de la santé ou composez le 811.', 'In an emergency, call 911.': 'En cas d’urgence, composez le 911.', 'PainMap helps you describe and track your pain. Only a doctor, nurse or physiotherapist can diagnose it.': 'PainMap vous aide à décrire et à suivre votre douleur. Seul un médecin, une infirmière ou un physiothérapeute peut la diagnostiquer.', 'What you enter stays on this phone. You can back it up or delete it in Settings.': 'Ce que vous entrez reste sur ce téléphone. Vous pouvez le sauvegarder ou le supprimer dans les Réglages.', 'This is a pilot version, so some things may change or not work yet.': 'Ceci est une version pilote : certaines choses peuvent changer ou ne pas encore fonctionner.', 'Read what PainMap collects (privacy)': 'Ce que PainMap recueille (confidentialité)', 'I understand': 'Je comprends', 'Continue': 'Continuer', 'Terms version': 'Version des conditions', 'Call 911 now': 'Composez le 911 maintenant', 'Call 811 today': 'Appelez le 811 aujourd’hui', 'You ticked a warning sign:': 'Vous avez coché un signe d’alerte :', 'This can be an emergency. Call 911 or go to the nearest emergency department now.': 'Cela peut être une urgence. Composez le 911 ou rendez-vous à l’urgence la plus proche maintenant.', 'This should be checked by a health professional today. Call 811 to talk to a nurse, or see a doctor.': 'Un professionnel de la santé devrait vérifier cela aujourd’hui. Appelez le 811 pour parler à une infirmière, ou consultez un médecin.', 'PainMap cannot check warning signs. Please get care before you keep tracking.': 'PainMap ne peut pas évaluer les signes d’alerte. Obtenez des soins avant de continuer le suivi.', 'Call 911': 'Composer le 911', 'Call 811 (health advice)': 'Appeler le 811 (conseils santé)', 'I understand. Go back': 'Je comprends. Retour', 'Restore from a backup': 'Restaurer une sauvegarde', 'Your data is only on this phone. Save a backup file before you switch phones or clear your browser, then restore it on the new phone.': 'Vos données sont seulement sur ce téléphone. Enregistrez une sauvegarde avant de changer de téléphone ou de vider votre navigateur, puis restaurez-la sur le nouveau téléphone.', 'That file is not a PainMap backup': 'Ce fichier n’est pas une sauvegarde PainMap', 'Backup restored': 'Sauvegarde restaurée', 'Backup file saved': 'Fichier de sauvegarde enregistré', 'Could not save a backup on this browser': 'Impossible d’enregistrer une sauvegarde dans ce navigateur', 'Back up my data (save a file)': 'Sauvegarder mes données (enregistrer un fichier)', 'This deletes everything PainMap has saved on this phone: your diary, spots, treatments, plans and settings. This can’t be undone.': 'Cela supprime tout ce que PainMap a enregistré sur ce téléphone : journal, points, traitements, plans et réglages. C’est irréversible.', 'Chest pain': 'Douleur à la poitrine', 'I agree to PainMap storing my name, email and province to contact me about early access (required)': 'J’accepte que PainMap conserve mon prénom, mon courriel et ma province pour me contacter au sujet de l’accès anticipé (obligatoire)', 'If you’re under 18, ask a parent before signing up.': 'Si vous avez moins de 18 ans, demandez à un parent avant de vous inscrire.', 'We only use your details to email you about PainMap. Unsubscribe any time.': 'Nous utilisons vos renseignements seulement pour vous écrire au sujet de PainMap. Désabonnement en tout temps.', 'What we collect and how to delete it': 'Ce que nous recueillons et comment le supprimer', 'Created by the patient using PainMap. Not a diagnosis. Review with your health professional.': 'Créé par le patient avec PainMap. Pas un diagnostic. À revoir avec votre professionnel de la santé.'});
 Object.assign(FR, {'I’m 18 or older': 'J’ai 18 ans ou plus', 'I’m a health professional testing PainMap. I won’t use it with patients yet.': 'Je suis un professionnel de la santé qui teste PainMap. Je ne l’utiliserai pas encore avec des patients.', 'During this first pilot phase, PainMap is only for clinicians testing it themselves. Patients come later, once a clinician has checked the content.': 'Pendant cette première phase pilote, PainMap est réservé aux cliniciens qui le testent eux-mêmes. Les patients viendront plus tard, une fois le contenu vérifié par un clinicien.', 'During the pilot, PainMap is for adults 18 and over': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus', 'I’m 18 or older (required)': 'J’ai 18 ans ou plus (obligatoire)', 'During the pilot, you must be 18 or older.': 'Pendant le projet pilote, vous devez avoir 18 ans ou plus.', 'During the pilot, PainMap is only for adults 18 and over. We do not knowingly collect information from anyone under 18.': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans.'});
 Object.assign(FR, {'Pain spots, answers, diary, load and symptom logs: saved on this phone only, to show your history and build your report.': 'Points de douleur, réponses, journal, charge et symptômes : enregistrés sur ce téléphone seulement, pour montrer votre historique et créer votre rapport.', 'Age and gender: saved on this phone only, to set up the body map.': 'Âge et genre : enregistrés sur ce téléphone seulement, pour adapter le corps.', 'Only the waitlist form sends anything to us: your first name, email and province, if you fill it in.': 'Seul le formulaire de la liste d’attente nous envoie quelque chose : votre prénom, votre courriel et votre province, si vous le remplissez.', 'Never collected: your location, contacts or photos. No usage stats, no advertising trackers. Never sold.': 'Jamais recueillis : votre position, vos contacts ou vos photos. Aucune statistique d’utilisation, aucun traceur publicitaire. Jamais vendus.', 'Your data stays on your phone. We never sell it.': 'Vos données restent sur votre téléphone. Nous ne les vendons jamais.', 'Read the full privacy page': 'Lire la page de confidentialité complète', 'Privacy': 'Confidentialité', 'Terms': 'Conditions', 'Read the full terms of use': 'Lire les conditions d’utilisation complètes'});
@@ -4798,7 +4804,7 @@ function placeLabels(mesh, pts, c, sn, fr) {
 const LEGAL = {
   privacy: { title: ['Privacy', 'Confidentialité'], sections: [
     ['The short version', 'En bref', 'What you enter in PainMap stays on your phone. We can’t see it. The only thing sent to us is the waitlist form, and only if you fill it in.', 'Ce que vous entrez dans PainMap reste sur votre téléphone. Nous ne pouvons pas le voir. La seule chose qui nous est envoyée est le formulaire de la liste d’attente, et seulement si vous le remplissez.'],
-    ['What stays on your phone', 'Ce qui reste sur votre téléphone', 'Everything you enter in the app: your age and gender, pain spots, answers, diary check-ins, treatments, activity load, symptoms, plans, reports and settings. It is saved in your browser’s storage on that phone only and is not sent to PainMap or anyone else.~Clearing your browser or switching phones can lose it. Use Settings › Back up my data to save a file, and Restore from a backup on a new phone.', 'Tout ce que vous entrez dans l’application : âge et genre, points de douleur, réponses, suivis du journal, traitements, charge d’activité, symptômes, plans, rapports et réglages. C’est enregistré dans le stockage de votre navigateur, sur ce téléphone seulement, et rien n’est envoyé à PainMap ni à personne.~Vider votre navigateur ou changer de téléphone peut tout effacer. Utilisez Réglages › Sauvegarder mes données pour enregistrer un fichier, puis Restaurer une sauvegarde sur le nouveau téléphone.'],
+    ['What stays on your phone', 'Ce qui reste sur votre téléphone', 'Everything you enter in the app: your age and gender, pain spots, answers, diary check-ins, treatments, activity load, symptoms, plans, reports and settings. It is saved in your browser’s storage on that phone only and is not sent to PainMap or anyone else.~Clearing your browser or switching phones can lose it. Use Settings › Your data › Back up my data to save a file, and Restore from a backup on a new phone.', 'Tout ce que vous entrez dans l’application : âge et genre, points de douleur, réponses, suivis du journal, traitements, charge d’activité, symptômes, plans, rapports et réglages. C’est enregistré dans le stockage de votre navigateur, sur ce téléphone seulement, et rien n’est envoyé à PainMap ni à personne.~Vider votre navigateur ou changer de téléphone peut tout effacer. Utilisez Paramètres › Vos données › Sauvegarder mes données pour enregistrer un fichier, puis Restaurer une sauvegarde sur le nouveau téléphone.'],
     ['What we collect: the waitlist form', 'Ce que nous recueillons : la liste d’attente', 'Only if you fill in the waitlist form, we receive:~• your first name and email~• your province~• whether you’d like to test new versions, and your language~• that you confirmed you’re 18 or older~The form doesn’t ask about your pain or health.', 'Seulement si vous remplissez le formulaire, nous recevons :~• votre prénom et votre courriel~• votre province~• si vous voulez essayer les nouvelles versions, et votre langue~• que vous avez confirmé avoir 18 ans ou plus~Le formulaire ne pose aucune question sur votre douleur ou votre santé.'],
     ['Where it goes and who sees it', 'Où ils vont et qui les voit', 'Waitlist details go to a private Google Sheet through Google’s form service. Only the PainMap team can open it. We use them only to email you about PainMap and early access, and never sell them or use them for advertising.', 'Ils sont envoyés dans une feuille Google privée, par le service de formulaires de Google. Seule l’équipe PainMap peut l’ouvrir. Nous les utilisons seulement pour vous écrire au sujet de PainMap et de l’accès anticipé, et ne les vendons jamais ni ne les utilisons pour la publicité.'],
     ['Other services your browser talks to', 'Autres services avec lesquels votre navigateur communique', '• Cloudflare Pages hosts the app. Like any website host, it may log your IP address when the page loads. An old address on GitHub Pages only forwards you to the app.~• Google Fonts provides the fonts. Your browser downloads them from Google, which can see your IP address.~The pilot doesn’t use analytics, advertising or tracking cookies.', '• Cloudflare Pages héberge l’application. Comme tout hébergeur, il peut enregistrer votre adresse IP au chargement de la page. Une ancienne adresse sur GitHub Pages ne fait que vous rediriger vers l’application.~• Google Fonts fournit les polices. Votre navigateur les télécharge chez Google, qui peut voir votre adresse IP.~La version pilote n’utilise ni statistiques, ni publicité, ni témoins de suivi.'],
@@ -4806,7 +4812,7 @@ const LEGAL = {
     ['Workout files', 'Fichiers d’entraînement', 'If you import a GPX or TCX workout file, it is read on your phone and its date, time and distance are added to your activity log there. The file is never uploaded.', 'Si vous importez un fichier d’entraînement GPX ou TCX, il est lu sur votre téléphone et sa date, sa durée et sa distance sont ajoutées à votre journal d’activité. Le fichier n’est jamais téléversé.'],
     ['My physio and clinic QR codes', 'Mon physio et codes QR des cliniques', 'If you add your physio (name, clinic and, if you like, their email), it is saved on your phone only. Send to my physio makes the PDF on your phone and opens your phone’s share menu; it is sent from your own email or app, not through PainMap. A clinic’s QR code only tells the app which clinic’s list of physios to show; that list comes from the PainMap website and nothing about you is sent with it.', 'Si vous ajoutez votre physio (nom, clinique et, si vous le voulez, son courriel), c’est enregistré sur votre téléphone seulement. Envoyer à mon physio crée le PDF sur votre téléphone et ouvre son menu de partage; l’envoi se fait depuis votre propre courriel ou application, pas par PainMap. Le code QR d’une clinique indique seulement à l’application quelle liste de physios afficher; cette liste vient du site de PainMap et rien à votre sujet n’est envoyé avec elle.'],
     ['Adults only during the pilot', 'Adultes seulement pendant le projet pilote', 'During the pilot, PainMap and its waitlist are only for adults 18 and over. We don’t knowingly collect information from anyone under 18. In the first weeks, only clinicians use PainMap themselves, to check its content.', 'Pendant le projet pilote, PainMap et sa liste d’attente sont réservés aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans. Pendant les premières semaines, seuls des cliniciens utilisent PainMap eux-mêmes pour en vérifier le contenu.'],
-    ['Getting your data deleted', 'Faire supprimer vos données', '• Data on your phone: Settings › Delete all my data removes it right away.~• Waitlist details: email painmapcanada@gmail.com and we’ll delete them within 30 days. You can also ask what we hold about you.', '• Données sur votre téléphone : Réglages › Supprimer toutes mes données les efface tout de suite.~• Renseignements de la liste d’attente : écrivez à painmapcanada@gmail.com et nous les supprimerons dans les 30 jours. Vous pouvez aussi demander ce que nous détenons à votre sujet.'],
+    ['Getting your data deleted', 'Faire supprimer vos données', '• Data on your phone: Settings › Your data › Delete all my data removes it right away.~• Waitlist details: email painmapcanada@gmail.com and we’ll delete them within 30 days. You can also ask what we hold about you.', '• Données sur votre téléphone : Paramètres › Vos données › Supprimer toutes mes données les efface tout de suite.~• Renseignements de la liste d’attente : écrivez à painmapcanada@gmail.com et nous les supprimerons dans les 30 jours. Vous pouvez aussi demander ce que nous détenons à votre sujet.'],
     ['Questions', 'Questions', 'Email painmapcanada@gmail.com. You can also contact the Office of the Privacy Commissioner of Canada. Last updated: November 23, 2026.', 'Écrivez à painmapcanada@gmail.com. Vous pouvez aussi joindre le Commissariat à la protection de la vie privée du Canada. Dernière mise à jour : 23 novembre 2026.']
   ] },
   terms: { title: ['Terms of service', 'Conditions d’utilisation'], sections: [
@@ -4817,7 +4823,7 @@ const LEGAL = {
     ['Your content', 'Votre contenu', 'Your diary and notes belong to you. They stay on your phone; PainMap does not receive them.', 'Votre journal et vos notes vous appartiennent. Ils restent sur votre téléphone; PainMap ne les reçoit pas.'],
     ['Fair use', 'Utilisation acceptable', 'Do not misuse the app, copy its content to sell, or try to access other people’s information.', 'N’utilisez pas l’application de façon abusive, ne copiez pas son contenu pour le vendre et n’essayez pas d’accéder aux renseignements d’autrui.'],
     ['Liability', 'Responsabilité', 'To the extent the law allows, we are not responsible for decisions made using general information in the app. Nothing here limits your rights under consumer protection laws, including Quebec’s.', 'Dans la mesure permise par la loi, nous ne sommes pas responsables des décisions prises à partir de l’information générale de l’application. Rien ici ne limite vos droits en vertu des lois sur la protection du consommateur, y compris celles du Québec.'],
-    ['Ending use', 'Fin de l’utilisation', 'You can stop using PainMap at any time. Settings › Delete all my data removes everything it saved on your phone.', 'Vous pouvez cesser d’utiliser PainMap en tout temps. Réglages › Supprimer toutes mes données efface tout ce qu’il a enregistré sur votre téléphone.'],
+    ['Ending use', 'Fin de l’utilisation', 'You can stop using PainMap at any time. Settings › Your data › Delete all my data removes everything it saved on your phone.', 'Vous pouvez cesser d’utiliser PainMap en tout temps. Paramètres › Vos données › Supprimer toutes mes données efface tout ce qu’il a enregistré sur votre téléphone.'],
     ['Contact', 'Contact', 'Questions: painmapcanada@gmail.com. Last updated: November 23, 2026.', 'Questions : painmapcanada@gmail.com. Dernière mise à jour : 23 novembre 2026.'],
   ] },
   refunds: { title: ['Refund policy', 'Politique de remboursement'], sections: [
@@ -6019,6 +6025,25 @@ class Component extends DCLogic {
   // clinician plan (cplan) screens open the matching tab.
   // Report screen tabs: Send (my physio), Details (what goes on it), Preview (what it shows).
   // Find pain path: a 3-step guide, page purposes, grouped body controls, and jump buttons on long pages.
+  // Settings tabs: You, Your data, Help, About.
+  settingsTabVals(s, accent) {
+    const T = (en) => tr(en, s.lang);
+    const tab = s.settingsTab || 'you';
+    const open = (id) => () => { this.setState({ settingsTab: id }); requestAnimationFrame(() => { const el = document.getElementById('st-scroll'); if (el) el.scrollTop = 0; }); };
+    const INTRO = {
+      you: 'Your profile, language, how PainMap looks, and accessibility.',
+      data: 'Everything you enter stays on this phone. Back it up, move it to a new phone, or delete it here.',
+      help: 'Report a problem, send an idea, or see the medical sources PainMap uses.',
+      about: 'About PainMap, what’s new, and the privacy policy, terms and licences.',
+    };
+    return {
+      stListLabel: T('Settings sections'),
+      stTabs: [['you', 'You'], ['data', 'Your data'], ['help', 'Help'], ['about', 'About']].map((t) => { const on = tab === t[0];
+        return { id: 'st-' + t[0], label: T(t[1]), sel: on ? 'true' : 'false', bg: on ? accent : 'var(--card)', fg: on ? '#FFFFFF' : 'var(--ink)', border: on ? '2px solid ' + accent : '1px solid var(--line)', pick: open(t[0]) }; }),
+      stIntro: T(INTRO[tab]),
+      stYou: tab === 'you', stData: tab === 'data', stHelp: tab === 'help', stAbout: tab === 'about',
+    };
+  }
   flowVals(s, accent) {
     const T = (en) => tr(en, s.lang);
     const step = s.screen === 'find' ? 1 : s.screen === 'questions' ? 2 : s.screen === 'results' ? 3 : 0;
@@ -7532,6 +7557,7 @@ class Component extends DCLogic {
       ...this.diaryTabVals(s, accent),
       ...this.reportTabVals(s, accent),
       ...this.flowVals(s, accent),
+      ...this.settingsTabVals(s, accent),
       ...this.ffiVals(s, accent),
       ...this.safetyVals(s, accent),
       openLoad: () => this.setState({ screen: 'load' }), openLoadH: tr('Load and symptoms', s.lang), openLoadP: tr('Training load, return-to-activity steps and new symptoms', s.lang),
