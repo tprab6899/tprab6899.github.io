@@ -1335,6 +1335,31 @@ button{font-family:inherit}
             </sc-if>
           </sc-if>
         <button type="button" onClick="{{alSave}}" style="min-height: 44px; border-radius: 14px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{alSaveText}}</button>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--soft)">
+          <p style="margin: 0; font-size: 13px; font-weight: 800">{{wiH}}</p>
+          <p style="margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted)">{{wiP}}</p>
+          <label style="position: relative; align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{accent}}; background: var(--card); color: var(--tealtext); font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">{{wiBtn}}<input type="file" accept=".gpx,.tcx,.xml,application/gpx+xml,application/vnd.garmin.tcx+xml,application/xml,text/xml" multiple onChange="{{wiPick}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden"></label>
+          <sc-if value="{{wiErrOn}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; font-weight: 700; color: var(--dangertext)">{{wiErr}}</p></sc-if>
+          <sc-if value="{{wiOn}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 4px 0 0; font-size: 14px; font-weight: 800">{{wiFound}}</p>
+            <p style="margin: 0; font-size: 12px; color: var(--muted)">{{wiHow}}</p>
+            <sc-for list="{{wiRows}}" as="wr" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--soft)">
+                <button type="button" role="checkbox" aria-checked="{{wr.on}}" aria-label="{{wr.label}}" onClick="{{wr.toggle}}" style="flex: 0 0 auto; width: 24px; height: 24px; padding: 0; margin: 0; border-radius: 7px; box-sizing: border-box; border: 2px solid {{wr.bd}}; background: {{wr.bg}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{wr.tk}}"><path d="M5 12l5 5 9-10"></path></svg></button>
+                <span style="flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.35"><strong>{{wr.title}}</strong><br><span style="color: var(--muted)">{{wr.sub}}</span></span>
+                <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 4px">
+                  <button type="button" aria-label="{{wr.lessL}}" onClick="{{wr.less}}" style="width: 32px; height: 32px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer">−</button>
+                  <span style="min-width: 58px; text-align: center; font-size: 12px; font-weight: 700">{{wr.effort}}</span>
+                  <button type="button" aria-label="{{wr.moreL}}" onClick="{{wr.more}}" style="width: 32px; height: 32px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer">+</button>
+                  </div>
+                </div>
+              </sc-for>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" disabled="{{wiAddOff}}" onClick="{{wiAdd}}" style="min-height: 44px; padding: 0 18px; border-radius: 14px; border: 0; background: {{wiAddBg}}; color: {{wiAddFg}}; font-size: 15px; font-weight: 800; cursor: pointer">{{wiAddTxt}}</button>
+              <button type="button" onClick="{{wiCancel}}" style="min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer">{{wiCancelTxt}}</button>
+              </div>
+            </sc-if>
+          </div>
         <sc-if value="{{alSpikeOn}}" hint-placeholder-val="{{ false }}">
           <div role="status" style="padding: 10px 12px; border-radius: 12px; border: 1px solid var(--warnline); background: var(--warnbg); color: var(--ink); font-size: 13px; line-height: 1.45"><strong style="display: block; margin-bottom: 2px">⚠ {{alSpikeH}}</strong>{{alSpikeText}}</div>
           </sc-if>
@@ -3936,6 +3961,8 @@ Object.assign(FR, {'PainMap report': 'Rapport PainMap'});
 Object.assign(FR, {'Ask my physio to send me notes after my appointment': 'Demander à mon physio de m’envoyer des notes après mon rendez-vous', 'Adds a line to your message asking them to reply with notes and exercises. Nothing else is shared.': 'Ajoute une ligne à votre message pour lui demander de répondre avec ses notes et vos exercices. Rien d’autre n’est partagé.', 'After my appointment, could you reply to this message with your notes and my exercises?': 'Après mon rendez-vous, pourriez-vous répondre à ce message avec vos notes et mes exercices?'});
 Object.assign(FR, {'Sets and reps (optional, for strength work)': 'Séries et répétitions (facultatif, pour le renforcement)', 'Sets': 'Séries', 'Reps': 'Répétitions', 'reps': 'répétitions', 'Weight (optional)': 'Poids (facultatif)', 'Weight unit': 'Unité de poids', 'Volume': 'Volume', 'Volume = sets × reps × weight. Leave these empty for runs and practices.': 'Volume = séries × répétitions × poids. Laissez vide pour les courses et les pratiques.', 'Add both sets and reps, or leave all three empty': 'Ajoutez les séries et les répétitions, ou laissez les trois cases vides', 'Average': 'Moyenne', 'last 7 days': '7 derniers jours', 'day logged': 'jour noté', 'days logged': 'jours notés', 'the 7 days before': 'les 7 jours précédents', 'Strength volume, last 7 days': 'Volume de renforcement, 7 derniers jours', 'body weight': 'poids du corps', 'Volume = sets × reps × weight. Reps = sets × reps.': 'Volume = séries × répétitions × poids. Répétitions = séries × répétitions.', 'Strength volume: no sets and reps logged in the last 7 days.': 'Volume de renforcement : aucune série ni répétition notée dans les 7 derniers jours.'});
 Object.assign(FR, {'Volume = sets × reps × weight.': 'Volume = séries × répétitions × poids.'});
+Object.assign(FR, {'Import from a watch or running app': 'Importer d’une montre ou d’une application de course', 'A GPX or TCX file from Strava, Garmin, Coros, Suunto, Polar, Fitbit and others. It’s read on your phone and never uploaded.': 'Un fichier GPX ou TCX de Strava, Garmin, Coros, Suunto, Polar, Fitbit et autres. Il est lu sur votre téléphone et n’est jamais téléversé.', 'Choose workout files': 'Choisir des fichiers d’entraînement', 'That file couldn’t be read. Export it again as GPX or TCX.': 'Impossible de lire ce fichier. Exportez-le de nouveau en GPX ou TCX.', 'That isn’t a GPX or TCX workout file.': 'Ce n’est pas un fichier d’entraînement GPX ou TCX.', 'That file is a planned route with no times, not a recorded workout.': 'Ce fichier est un itinéraire prévu sans heures, pas un entraînement enregistré.', 'No workouts found in that file.': 'Aucun entraînement trouvé dans ce fichier.', 'That file is too big (over 30 MB).': 'Ce fichier est trop gros (plus de 30 Mo).', 'workout found': 'entraînement trouvé', 'workouts found': 'entraînements trouvés', 'Untick any you don’t want, and set how hard each one felt (1 = very easy, 10 = all-out).': 'Décochez ceux que vous ne voulez pas et indiquez l’effort de chacun (1 = très facile, 10 = maximal).', 'already in your log': 'déjà dans votre journal', 'Less effort': 'Moins d’effort', 'More effort': 'Plus d’effort', 'Add 1 workout': 'Ajouter 1 entraînement', 'Add': 'Ajouter', 'workouts': 'entraînements', '1 workout added': '1 entraînement ajouté', 'workouts added': 'entraînements ajoutés', 'Workout': 'Entraînement', 'from file': 'du fichier', 'Hiking': 'Randonnée'});
+Object.assign(FR, {'Cancel': 'Annuler'});
 Object.assign(FR, {'Pilot version': 'Version pilote', 'Pilot version:': 'Version pilote :', 'please report anything confusing to': 'signalez tout ce qui n’est pas clair à', 'Safety': 'Sécurité', 'Not medical advice': 'Pas un avis médical', 'Emergency': 'Urgence', 'Health advice': 'Conseils santé', 'Privacy': 'Confidentialité', 'Before you use PainMap': 'Avant d’utiliser PainMap', 'PainMap is not a diagnosis or medical advice.': 'PainMap n’est ni un diagnostic ni un avis médical.', 'For severe, sudden or worsening pain, see a health professional or call 811.': 'Pour une douleur intense, soudaine ou qui s’aggrave, consultez un professionnel de la santé ou composez le 811.', 'In an emergency, call 911.': 'En cas d’urgence, composez le 911.', 'PainMap helps you describe and track your pain. Only a doctor, nurse or physiotherapist can diagnose it.': 'PainMap vous aide à décrire et à suivre votre douleur. Seul un médecin, une infirmière ou un physiothérapeute peut la diagnostiquer.', 'What you enter stays on this phone. You can back it up or delete it in Settings.': 'Ce que vous entrez reste sur ce téléphone. Vous pouvez le sauvegarder ou le supprimer dans les Réglages.', 'This is a pilot version, so some things may change or not work yet.': 'Ceci est une version pilote : certaines choses peuvent changer ou ne pas encore fonctionner.', 'Read what PainMap collects (privacy)': 'Ce que PainMap recueille (confidentialité)', 'I understand': 'Je comprends', 'Continue': 'Continuer', 'Terms version': 'Version des conditions', 'Call 911 now': 'Composez le 911 maintenant', 'Call 811 today': 'Appelez le 811 aujourd’hui', 'You ticked a warning sign:': 'Vous avez coché un signe d’alerte :', 'This can be an emergency. Call 911 or go to the nearest emergency department now.': 'Cela peut être une urgence. Composez le 911 ou rendez-vous à l’urgence la plus proche maintenant.', 'This should be checked by a health professional today. Call 811 to talk to a nurse, or see a doctor.': 'Un professionnel de la santé devrait vérifier cela aujourd’hui. Appelez le 811 pour parler à une infirmière, ou consultez un médecin.', 'PainMap cannot check warning signs. Please get care before you keep tracking.': 'PainMap ne peut pas évaluer les signes d’alerte. Obtenez des soins avant de continuer le suivi.', 'Call 911': 'Composer le 911', 'Call 811 (health advice)': 'Appeler le 811 (conseils santé)', 'I understand. Go back': 'Je comprends. Retour', 'Restore from a backup': 'Restaurer une sauvegarde', 'Your data is only on this phone. Save a backup file before you switch phones or clear your browser, then restore it on the new phone.': 'Vos données sont seulement sur ce téléphone. Enregistrez une sauvegarde avant de changer de téléphone ou de vider votre navigateur, puis restaurez-la sur le nouveau téléphone.', 'That file is not a PainMap backup': 'Ce fichier n’est pas une sauvegarde PainMap', 'Backup restored': 'Sauvegarde restaurée', 'Backup file saved': 'Fichier de sauvegarde enregistré', 'Could not save a backup on this browser': 'Impossible d’enregistrer une sauvegarde dans ce navigateur', 'Back up my data (save a file)': 'Sauvegarder mes données (enregistrer un fichier)', 'This deletes everything PainMap has saved on this phone: your diary, spots, treatments, plans and settings. This can’t be undone.': 'Cela supprime tout ce que PainMap a enregistré sur ce téléphone : journal, points, traitements, plans et réglages. C’est irréversible.', 'Chest pain': 'Douleur à la poitrine', 'I agree to PainMap storing my name, email and province to contact me about early access (required)': 'J’accepte que PainMap conserve mon prénom, mon courriel et ma province pour me contacter au sujet de l’accès anticipé (obligatoire)', 'If you’re under 18, ask a parent before signing up.': 'Si vous avez moins de 18 ans, demandez à un parent avant de vous inscrire.', 'We only use your details to email you about PainMap. Unsubscribe any time.': 'Nous utilisons vos renseignements seulement pour vous écrire au sujet de PainMap. Désabonnement en tout temps.', 'What we collect and how to delete it': 'Ce que nous recueillons et comment le supprimer', 'Created by the patient using PainMap. Not a diagnosis. Review with your health professional.': 'Créé par le patient avec PainMap. Pas un diagnostic. À revoir avec votre professionnel de la santé.'});
 Object.assign(FR, {'I’m 18 or older': 'J’ai 18 ans ou plus', 'I’m a health professional testing PainMap. I won’t use it with patients yet.': 'Je suis un professionnel de la santé qui teste PainMap. Je ne l’utiliserai pas encore avec des patients.', 'During this first pilot phase, PainMap is only for clinicians testing it themselves. Patients come later, once a clinician has checked the content.': 'Pendant cette première phase pilote, PainMap est réservé aux cliniciens qui le testent eux-mêmes. Les patients viendront plus tard, une fois le contenu vérifié par un clinicien.', 'During the pilot, PainMap is for adults 18 and over': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus', 'I’m 18 or older (required)': 'J’ai 18 ans ou plus (obligatoire)', 'During the pilot, you must be 18 or older.': 'Pendant le projet pilote, vous devez avoir 18 ans ou plus.', 'During the pilot, PainMap is only for adults 18 and over. We do not knowingly collect information from anyone under 18.': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans.'});
 Object.assign(FR, {'Pain spots, answers, diary, load and symptom logs: saved on this phone only, to show your history and build your report.': 'Points de douleur, réponses, journal, charge et symptômes : enregistrés sur ce téléphone seulement, pour montrer votre historique et créer votre rapport.', 'Age and gender: saved on this phone only, to set up the body map.': 'Âge et genre : enregistrés sur ce téléphone seulement, pour adapter le corps.', 'Only the waitlist form sends anything to us: your first name, email and province, if you fill it in.': 'Seul le formulaire de la liste d’attente nous envoie quelque chose : votre prénom, votre courriel et votre province, si vous le remplissez.', 'Never collected: your location, contacts or photos. No usage stats, no advertising trackers. Never sold.': 'Jamais recueillis : votre position, vos contacts ou vos photos. Aucune statistique d’utilisation, aucun traceur publicitaire. Jamais vendus.', 'Your data stays on your phone. We never sell it.': 'Vos données restent sur votre téléphone. Nous ne les vendons jamais.', 'Read the full privacy page': 'Lire la page de confidentialité complète', 'Privacy': 'Confidentialité', 'Terms': 'Conditions', 'Read the full terms of use': 'Lire les conditions d’utilisation complètes'});
@@ -4720,6 +4747,7 @@ const LEGAL = {
     ['Where it goes and who sees it', 'Où ils vont et qui les voit', 'Waitlist details go to a private Google Sheet through Google’s form service. Only the PainMap team can open it. We use them only to email you about PainMap and early access, and never sell them or use them for advertising.', 'Ils sont envoyés dans une feuille Google privée, par le service de formulaires de Google. Seule l’équipe PainMap peut l’ouvrir. Nous les utilisons seulement pour vous écrire au sujet de PainMap et de l’accès anticipé, et ne les vendons jamais ni ne les utilisons pour la publicité.'],
     ['Other services your browser talks to', 'Autres services avec lesquels votre navigateur communique', '• Cloudflare Pages hosts the app. Like any website host, it may log your IP address when the page loads. An old address on GitHub Pages only forwards you to the app.~• Google Fonts provides the fonts. Your browser downloads them from Google, which can see your IP address.~The pilot doesn’t use analytics, advertising or tracking cookies.', '• Cloudflare Pages héberge l’application. Comme tout hébergeur, il peut enregistrer votre adresse IP au chargement de la page. Une ancienne adresse sur GitHub Pages ne fait que vous rediriger vers l’application.~• Google Fonts fournit les polices. Votre navigateur les télécharge chez Google, qui peut voir votre adresse IP.~La version pilote n’utilise ni statistiques, ni publicité, ni témoins de suivi.'],
     ['Reports you create', 'Les rapports que vous créez', 'Doctor reports and PDFs are made on your phone. You decide who to show or send them to.', 'Les rapports pour le médecin et les PDF sont créés sur votre téléphone. Vous décidez à qui les montrer ou les envoyer.'],
+    ['Workout files', 'Fichiers d’entraînement', 'If you import a GPX or TCX workout file, it is read on your phone and its date, time and distance are added to your activity log there. The file is never uploaded.', 'Si vous importez un fichier d’entraînement GPX ou TCX, il est lu sur votre téléphone et sa date, sa durée et sa distance sont ajoutées à votre journal d’activité. Le fichier n’est jamais téléversé.'],
     ['My physio and clinic QR codes', 'Mon physio et codes QR des cliniques', 'If you add your physio (name, clinic and, if you like, their email), it is saved on your phone only. Send to my physio makes the PDF on your phone and opens your phone’s share menu; it is sent from your own email or app, not through PainMap. A clinic’s QR code only tells the app which clinic’s list of physios to show; that list comes from the PainMap website and nothing about you is sent with it.', 'Si vous ajoutez votre physio (nom, clinique et, si vous le voulez, son courriel), c’est enregistré sur votre téléphone seulement. Envoyer à mon physio crée le PDF sur votre téléphone et ouvre son menu de partage; l’envoi se fait depuis votre propre courriel ou application, pas par PainMap. Le code QR d’une clinique indique seulement à l’application quelle liste de physios afficher; cette liste vient du site de PainMap et rien à votre sujet n’est envoyé avec elle.'],
     ['Adults only during the pilot', 'Adultes seulement pendant le projet pilote', 'During the pilot, PainMap and its waitlist are only for adults 18 and over. We don’t knowingly collect information from anyone under 18. In the first weeks, only clinicians use PainMap themselves, to check its content.', 'Pendant le projet pilote, PainMap et sa liste d’attente sont réservés aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans. Pendant les premières semaines, seuls des cliniciens utilisent PainMap eux-mêmes pour en vérifier le contenu.'],
     ['Getting your data deleted', 'Faire supprimer vos données', '• Data on your phone: Settings › Delete all my data removes it right away.~• Waitlist details: email painmapcanada@gmail.com and we’ll delete them within 30 days. You can also ask what we hold about you.', '• Données sur votre téléphone : Réglages › Supprimer toutes mes données les efface tout de suite.~• Renseignements de la liste d’attente : écrivez à painmapcanada@gmail.com et nous les supprimerons dans les 30 jours. Vous pouvez aussi demander ce que nous détenons à votre sujet.'],
@@ -4996,6 +5024,55 @@ function buildReportHtml(D, T) {
 // Sessions of the same activity are compared: anything with "run", "jog" or "course" counts as running.
 const actKey = (a) => { const t = String(a || '').toLowerCase(); return /run|jog|course|courir/.test(t) ? 'run' : t.replace(/[\d.,]+\s*(km|k|min)\b/g, '').trim(); };
 const kmOf = (a) => { const m = String(a || '').match(/(\d+(?:[.,]\d+)?)\s*(km|k)\b/i); return m ? parseFloat(m[1].replace(',', '.')) : null; };
+// Workout files (GPX from Strava, Garmin, Coros, Suunto...; TCX from Garmin, Fitbit, Polar...), read on the phone.
+// Returns { workouts: [{ start (ms), minutes, km, kind: run|ride|walk|hike|swim|'' , name }] } or { error }.
+function parseWorkoutFile(text) {
+  let doc = null;
+  try { doc = new DOMParser().parseFromString(String(text || ''), 'application/xml'); } catch (e) { return { error: 'bad' }; }
+  if (!doc || !doc.documentElement || doc.getElementsByTagName('parsererror').length) return { error: 'bad' };
+  const all = (el, n) => Array.prototype.slice.call(el.getElementsByTagNameNS('*', n));
+  const kid = (el, n) => Array.prototype.find.call(el.children || [], (c) => c.localName === n);
+  const kidTxt = (el, n) => { const c = kid(el, n); return c ? c.textContent.trim() : ''; };
+  const kindOf = (v) => { const t = String(v || '').toLowerCase().trim();
+    if (/run|jog|^9$/.test(t)) return 'run'; if (/bik|cycl|ride|^1$/.test(t)) return 'ride'; if (/hik|^4$/.test(t)) return 'hike';
+    if (/walk|^10$/.test(t)) return 'walk'; if (/swim/.test(t)) return 'swim'; return ''; };
+  const rad = (d) => d * Math.PI / 180;
+  const hav = (a, b) => { const h = Math.pow(Math.sin(rad(b.lat - a.lat) / 2), 2) + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.pow(Math.sin(rad(b.lon - a.lon) / 2), 2); return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(h))); };
+  const root = doc.documentElement.localName;
+  const out = [];
+  if (root === 'gpx') {
+    all(doc, 'trk').forEach((trk) => {
+      let dist = 0, moving = 0, t0 = null, t1 = null;
+      const segs = all(trk, 'trkseg'); (segs.length ? segs : [trk]).forEach((seg) => {
+        const pts = all(seg, 'trkpt').map((q) => { const tm = q.getElementsByTagNameNS('*', 'time')[0]; return { lat: parseFloat(q.getAttribute('lat')), lon: parseFloat(q.getAttribute('lon')), t: tm ? Date.parse(tm.textContent.trim()) : NaN }; }).filter((q) => isFinite(q.lat) && isFinite(q.lon));
+        for (let k = 1; k < pts.length; k++) {
+          const d = hav(pts[k - 1], pts[k]); dist += d;
+          const dt = (pts[k].t - pts[k - 1].t) / 1000;
+          // Moving time: steps under 5 minutes at walking pace or faster (stops at lights don't count).
+          if (dt > 0 && dt <= 300 && d / dt >= 0.4) moving += dt;
+        }
+        pts.forEach((q) => { if (isFinite(q.t)) { if (t0 === null || q.t < t0) t0 = q.t; if (t1 === null || q.t > t1) t1 = q.t; } });
+      });
+      if (t0 === null || t1 === null || t1 <= t0) return;
+      const elapsed = (t1 - t0) / 1000;
+      out.push({ start: t0, minutes: Math.max(1, Math.round((moving >= 60 ? moving : elapsed) / 60)), km: dist / 1000, kind: kindOf(kidTxt(trk, 'type')) || kindOf(kidTxt(trk, 'name')), name: kidTxt(trk, 'name') });
+    });
+    if (!out.length) return { error: all(doc, 'trkpt').length || all(doc, 'rtept').length ? 'notimes' : 'empty' };
+  } else if (root === 'TrainingCenterDatabase') {
+    all(doc, 'Activity').forEach((act) => {
+      const laps = all(act, 'Lap');
+      let start = Date.parse(kidTxt(act, 'Id'));
+      if (!isFinite(start) && laps[0]) start = Date.parse(laps[0].getAttribute('StartTime'));
+      if (!isFinite(start)) return;
+      let secs = 0, m = 0;
+      laps.forEach((l) => { secs += parseFloat(kidTxt(l, 'TotalTimeSeconds')) || 0; m += parseFloat(kidTxt(l, 'DistanceMeters')) || 0; });
+      if (secs <= 0) return;
+      out.push({ start, minutes: Math.max(1, Math.round(secs / 60)), km: m / 1000, kind: kindOf(act.getAttribute('Sport')), name: kidTxt(act, 'Notes') });
+    });
+    if (!out.length) return { error: 'empty' };
+  } else return { error: 'type' };
+  return { workouts: out.sort((a, b) => a.start - b.start) };
+}
 // Strength volume for one session: sets × reps (total reps), and × weight when a weight is given.
 function volOf(e) {
   const st = Number(e.sets), rp = Number(e.reps), w = Number(e.wt);
@@ -5062,7 +5139,7 @@ function loadCalc(s, T, locale) {
     const val = useKm ? km : Number(e.min) || 0, max = Math.max(...prior.map((x) => (useKm ? kmOf(x.act) : Number(x.min) || 0)));
     if (max > 0 && val > max * 1.1) spikes[e.id] = { iso: e.iso, act: e.act, pct: Math.round((val / max - 1) * 100), val, max, unit: useKm ? 'km' : 'min' };
   });
-  const late = log.filter((e) => e.added && e.added > e.iso).length;
+  const late = log.filter((e) => e.added && e.added > e.iso && !e.src).length;
   // Strength volume over the same 7 days as the load trend, by activity, in the person's weight unit.
   const unitPref = s.wtUnit === 'kg' ? 'kg' : 'lb';
   const toPref = (w, u) => (u === unitPref ? w : u === 'kg' ? w * 2.20462 : w / 2.20462);
@@ -5133,7 +5210,7 @@ class Component extends DCLogic {
       savedSpots: [], checkTags: [], checkNote: '', checkMore: false, ffiLog: [], ffiAns: {}, treatments: [], txWhat: 'Ice', txHelped: 'yes', txRelief: '', txEdRelief: '', txDate: '', txHidden: [], txDelAsk: null, txEdits: {}, txEditKey: null, txEdWhat: 'Ice', txEdHelped: 'yes', diaryHidden: [], diaryDelAsk: null, diaryEdits: {}, diaryEditKey: null, editPain: 0, editTags: [], editNote: '',
       reminderOn: false, reminderTime: '19:00', units: 'cm', heightCm: 170, bigText: false, reduceMotion: false, theme: 'system',
       termsVersion: '', termsAcceptedAt: '', termsAdult: false, termsRole: '', gateTick: false, gateAdult: false, gateClin: false, rfAlert: null,
-      deleteAsk: false, delAcctAsk: false, tutorialDone: false, reportNotes: '', reportName: '', clinicSlug: '', clinicDir: null, myPhysio: { name: '', clinic: '', email: '' }, physioSentAt: '', askNotes: false, wtUnit: 'lb', mpBusy: false, mpReady: false, reportFrom: 'diary', rpShowCauses: false, doctorFrom: 'report', introDone: false, introAgree: false, consentAsked: false, crashOk: false, consentLog: [], legalDoc: 'privacy', legalFrom: 'settings', delEmail: '', delScope: 'all', precise: null, from360: 'find', b3Angle: 25, b3Layer: 'muscle', b3Names: true, b3Pin: null, b3Focus: null, b3Ready: false, b3Err: false, b3Prog: 0, termsOk: false, analyticsOk: false, marketingOk: false, notifAsk: false, notifAllowed: false, fbOpen: null, fbText: '', fbDevice: true, sourcesFrom: 'settings', allLabels: false, hideSamples: false, profilePromptOff: false, showRate: false, guardianOk: false, account: null, accountEmail: '', accountFrom: 'settings', settingsFrom: 'find',
+      deleteAsk: false, delAcctAsk: false, tutorialDone: false, reportNotes: '', reportName: '', clinicSlug: '', clinicDir: null, myPhysio: { name: '', clinic: '', email: '' }, physioSentAt: '', askNotes: false, wtUnit: 'lb', importRows: null, importErr: '', mpBusy: false, mpReady: false, reportFrom: 'diary', rpShowCauses: false, doctorFrom: 'report', introDone: false, introAgree: false, consentAsked: false, crashOk: false, consentLog: [], legalDoc: 'privacy', legalFrom: 'settings', delEmail: '', delScope: 'all', precise: null, from360: 'find', b3Angle: 25, b3Layer: 'muscle', b3Names: true, b3Pin: null, b3Focus: null, b3Ready: false, b3Err: false, b3Prog: 0, termsOk: false, analyticsOk: false, marketingOk: false, notifAsk: false, notifAllowed: false, fbOpen: null, fbText: '', fbDevice: true, sourcesFrom: 'settings', allLabels: false, hideSamples: false, profilePromptOff: false, showRate: false, guardianOk: false, account: null, accountEmail: '', accountFrom: 'settings', settingsFrom: 'find',
       postal: '', clinType: null, telehealthOnly: false, demoOpen: {}, planSwap: {}, swapOpen: {}, wl: WL_EMPTY, wlFrom: 'find',
       planChecks: {}, b3TourDone: false, b3TourStep: 0, exTimer: null, healthOn: false, healthAsk: false, medReminders: [], medNone: null, medWhat: 'Ibuprofen (Advil)', medTime: '08:00', medEvery: 'daily', shareOn: false, shareCode: '', shareWhat: { spots: true, diary: true, tx: true, plan: true }
     };
@@ -5291,6 +5368,64 @@ class Component extends DCLogic {
     } catch (e) {}
   }
 
+  // Workout file import (GPX / TCX): read on the phone, previewed, then added to the activity log.
+  importVals(s, T) {
+    const accent = this.props.accent ?? '#0F6B6E';
+    const loc = s.lang === 'fr' ? 'fr-CA' : 'en-CA';
+    const rows = s.importRows || [];
+    const on = rows.filter((x) => x.on);
+    const upd = (key, fn) => this.setState((st) => ({ importRows: (st.importRows || []).map((x) => (x.key === key ? Object.assign({}, x, fn(x)) : x)) }));
+    const ERR = { bad: 'That file couldn’t be read. Export it again as GPX or TCX.', type: 'That isn’t a GPX or TCX workout file.', notimes: 'That file is a planned route with no times, not a recorded workout.', empty: 'No workouts found in that file.', big: 'That file is too big (over 30 MB).' };
+    return {
+      wiH: T('Import from a watch or running app'),
+      wiP: T('A GPX or TCX file from Strava, Garmin, Coros, Suunto, Polar, Fitbit and others. It’s read on your phone and never uploaded.'),
+      wiBtn: T('Choose workout files'),
+      wiErrOn: !!s.importErr, wiErr: s.importErr ? T(ERR[s.importErr] || ERR.bad) : '',
+      wiOn: rows.length > 0,
+      wiFound: rows.length + ' ' + T(rows.length === 1 ? 'workout found' : 'workouts found') + (rows.length ? ' · ' + rows[0].dateTxt + (rows.length > 1 ? ' – ' + rows[rows.length - 1].dateTxt : '') : ''),
+      wiHow: T('Untick any you don’t want, and set how hard each one felt (1 = very easy, 10 = all-out).'),
+      wiRows: rows.map((x) => ({ on: x.on ? 'true' : 'false', tk: x.on ? 1 : 0, bd: x.on ? accent : 'var(--muted)', bg: x.on ? accent : 'var(--card)',
+        title: x.dateTxt + ' · ' + x.act, sub: x.min + ' ' + T('min') + (x.dup ? ' · ' + T('already in your log') : ''), label: x.dateTxt + ' · ' + x.act + ' · ' + x.min + ' ' + T('min'),
+        effort: T('Effort') + ' ' + x.rpe, lessL: T('Less effort') + ': ' + x.act, moreL: T('More effort') + ': ' + x.act,
+        toggle: () => upd(x.key, (y) => ({ on: !y.on })), less: () => upd(x.key, (y) => ({ rpe: Math.max(1, y.rpe - 1) })), more: () => upd(x.key, (y) => ({ rpe: Math.min(10, y.rpe + 1) })) })),
+      wiAddOff: on.length === 0, wiAddBg: on.length ? accent : 'var(--disabled)', wiAddFg: on.length ? '#FFFFFF' : 'var(--muted)',
+      wiAddTxt: on.length === 1 ? T('Add 1 workout') : T('Add') + ' ' + on.length + ' ' + T('workouts'),
+      wiCancel: () => this.setState({ importRows: null, importErr: '' }), wiCancelTxt: T('Cancel'),
+      wiAdd: () => {
+        const pick = (this.state.importRows || []).filter((x) => x.on);
+        if (!pick.length) return;
+        const now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        const add = pick.map((x, i) => ({ id: Date.now() + i, iso: x.iso, act: x.act, min: x.min, rpe: x.rpe, staged: false, pct: '', pd: 0, pa: 0, added: today, src: x.src, km: x.km }));
+        this.setState((st) => ({ loadLog: (st.loadLog || []).concat(add), importRows: null, importErr: '' }));
+        this.flash(add.length === 1 ? T('1 workout added') : add.length + ' ' + T('workouts added'));
+      },
+      wiPick: (e) => {
+        const files = Array.prototype.slice.call((e && e.target && e.target.files) || []);
+        try { e.target.value = ''; } catch (err) {}
+        if (!files.length) return;
+        if (files.some((f) => f.size > 30 * 1024 * 1024)) { this.setState({ importErr: 'big', importRows: null }); return; }
+        Promise.all(files.map((f) => f.text().then(parseWorkoutFile, () => ({ error: 'bad' })))).then((res) => {
+          const ws = [].concat(...res.map((x) => x.workouts || [])).sort((a, b) => a.start - b.start);
+          if (!ws.length) { this.setState({ importErr: (res.find((x) => x.error) || { error: 'empty' }).error, importRows: null }); return; }
+          const log = this.state.loadLog || [];
+          const seen = {};
+          const list = ws.filter((w) => { const k = w.start + ':' + Math.round(w.km * 10); if (seen[k]) return false; seen[k] = 1; return true; }).slice(-60).map((w) => {
+            const d = new Date(w.start);
+            const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const kmTxt = (Math.round(w.km * 10) / 10).toLocaleString(loc, { maximumFractionDigits: 1 });
+            const NAMES = { run: ['km run', 'Course de'], ride: ['km ride', 'Vélo'], walk: ['km walk', 'Marche de'], hike: ['km hike', 'Randonnée de'], swim: ['km swim', 'Natation'] };
+            const nm = NAMES[w.kind];
+            const act = nm && w.km >= 0.05 ? (s.lang === 'fr' ? nm[1] + ' ' + kmTxt + ' km' : kmTxt + ' ' + nm[0]) : ((w.name || T('Workout')).slice(0, 60) + (w.km >= 0.05 ? ' (' + kmTxt + ' km)' : ''));
+            const src = 'file:' + w.start + ':' + Math.round(w.km * 10);
+            const dup = log.some((x) => x.src === src || (x.iso === iso && actKey(x.act) === actKey(act) && Math.abs((Number(x.min) || 0) - w.minutes) <= 3));
+            return { key: src, src, iso, act, min: w.minutes, km: Math.round(w.km * 100) / 100, rpe: 5, on: !dup, dup,
+              dateTxt: d.toLocaleDateString(loc, { weekday: 'short', month: 'short', day: 'numeric' }).replace(/\\./g, '').replace(',', '') };
+          });
+          this.setState({ importRows: list, importErr: '' });
+        });
+      }
+    };
+  }
   // "Send to my physio", first tap: make the PDF on this phone. Phones only open the share menu
   // right after a tap, so sharing is a second tap once the PDF is ready.
   makePhysioPdf() {
@@ -5865,9 +6000,10 @@ class Component extends DCLogic {
       alEarly: L.weeks < 4 && L.series.length > 0, alEarlyText: T('Fewer than 4 weeks logged, so the ratio is still settling.'),
       alKey: T('Green 0.8–1.3 steady · amber 1.3–1.5 rising fast · red over 1.5 a spike. These bands describe how fast your load changes. They don’t predict injury; your physio decides what they mean for you.'),
       alWeek: T('Load in the last 7 days') + ': ' + L.weekLoad,
-      alList: L.log.slice(-6).reverse().map((e) => ({ text: L.short(e.iso) + ' · ' + e.act + ' · ' + e.min + ' ' + T('min') + ' × ' + e.rpe + ' = ' + (e.min * e.rpe) + (volOf(e) ? ' · ' + e.sets + '×' + e.reps + (volOf(e).wt ? ' @ ' + volOf(e).wt + ' ' + volOf(e).unit + ' = ' + Math.round(volOf(e).reps * volOf(e).wt).toLocaleString(s.lang === 'fr' ? 'fr-CA' : 'en-CA') + ' ' + volOf(e).unit : ' = ' + volOf(e).reps + ' ' + T('reps')) : '') + (e.staged && e.pct !== '' ? ' · ' + e.pct + '%' : '') + (e.staged ? ' · ' + T('pain') + ' ' + e.pd + '/' + e.pa : '') + (L.spikes[e.id] ? ' · ⚠ +' + L.spikes[e.id].pct + '%' : ''),
+      alList: L.log.slice(-6).reverse().map((e) => ({ text: L.short(e.iso) + ' · ' + e.act + ' · ' + e.min + ' ' + T('min') + ' × ' + e.rpe + ' = ' + (e.min * e.rpe) + (volOf(e) ? ' · ' + e.sets + '×' + e.reps + (volOf(e).wt ? ' @ ' + volOf(e).wt + ' ' + volOf(e).unit + ' = ' + Math.round(volOf(e).reps * volOf(e).wt).toLocaleString(s.lang === 'fr' ? 'fr-CA' : 'en-CA') + ' ' + volOf(e).unit : ' = ' + volOf(e).reps + ' ' + T('reps')) : '') + (e.staged && e.pct !== '' ? ' · ' + e.pct + '%' : '') + (e.staged ? ' · ' + T('pain') + ' ' + e.pd + '/' + e.pa : '') + (L.spikes[e.id] ? ' · ⚠ +' + L.spikes[e.id].pct + '%' : '') + (e.src ? ' · ' + T('from file') : ''),
         remove: () => this.setState({ loadLog: (s.loadLog || []).filter((x) => x.id !== e.id) }), delLabel: T('Delete') + ': ' + e.act })),
       alHasList: L.log.length > 0,
+      ...this.importVals(s, T),
       alVolH: T('Sets and reps (optional, for strength work)'), alSetsL: T('Sets'), alRepsL: T('Reps'), alWtL: T('Weight (optional)'), alUnitL: T('Weight unit'),
       alSets: s.ldSets || '', alReps: s.ldReps || '', alWt: s.ldWt || '',
       alSetSets: set('ldSets'), alSetReps: set('ldReps'), alSetWt: set('ldWt'),
@@ -6481,7 +6617,8 @@ class Component extends DCLogic {
     // Seven days ending on the latest check-in: which activities happened each day.
     // Sessions from Load and symptoms count too; a run of any distance is listed as Running.
     const ldLog = (s.loadLog || []).filter((e) => e.iso && e.act);
-    const ldName = (a) => (actKey(a) === 'run' ? 'Running' : actName(a));
+    const DIST_KIND = { ride: 'Cycling', 'vélo': 'Cycling', walk: 'Walking', marche: 'Walking', hike: 'Hiking', 'randonnée': 'Hiking', swim: 'Swimming', natation: 'Swimming' };
+    const ldName = (a) => { const k = actKey(a); if (k === 'run') return 'Running'; if (kmOf(a) != null) { const w = k.replace(/\bde\b/g, '').trim(); if (DIST_KIND[w]) return DIST_KIND[w]; } return actName(a); };
     const lastLd = ldLog.reduce((m, e) => (e.iso > m ? e.iso : m), '');
     const wkEnd = [lastE && lastE.iso ? lastE.iso : '', lastLd].sort().pop();
     const wkDays = []; if (wkEnd) { const end = Date.parse(wkEnd + 'T12:00:00'); for (let k = 6; k >= 0; k--) { const d = new Date(end - k * dayMs); wkDays.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } }
@@ -6514,7 +6651,7 @@ class Component extends DCLogic {
     const chartSeries = both.filter(Boolean).map((sp) => ({ name: T(sp), vals: chartIsos.map((d) => pdfPainOn(sp, d)) }));
     const chartSame = chartSeries.length === 2 && JSON.stringify(chartSeries[0].vals) === JSON.stringify(chartSeries[1].vals);
     const allVals = [].concat(...chartSeries.map((x) => x.vals)).filter((v) => v != null);
-    const wkCount = wkDays.map((d) => (dayAct[d] ? wkParts(d).length : null));
+    const wkCount = wkDays.map((d) => (dayAct[d] || ldLog.some((e) => e.iso === d) ? wkParts(d).length : null));
     const sessions = wkCount.reduce((n, c) => n + (c || 0), 0);
     const relMin = relTx.length ? relTx.map((t) => reliefOf(t.relief)).sort((x, y) => x[2] - y[2])[0] : null;
     const relShort = (r) => ({ '15': '~15 min', '30': '~30 min', '60': '~1 h', '120': '~2 h', '240': '~4 h', 'day': T('most of day') })[r[0]] || T(r[1]);
