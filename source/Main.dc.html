@@ -1671,6 +1671,7 @@ button{font-family:inherit}
       <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted)">{{rtIntro}}</p>
       <sc-if value="{{rtSend}}" hint-placeholder-val="{{ false }}">
       <section aria-labelledby="mp-h" style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tealtext)">{{rsWay1K}}</p>
         <h2 id="mp-h" style="margin: 0; font-size: 16px; font-weight: 800">{{mpH}}</h2>
         <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink2)">{{mpP}}</p>
         <sc-if value="{{mpClinicOn}}" hint-placeholder-val="{{ false }}">
@@ -1709,8 +1710,18 @@ button{font-family:inherit}
           <p style="margin: 0; font-size: 12px; font-weight: 700; color: var(--oktext)">{{mpSentTxt}}</p>
           </sc-if>
         </section>
-      <p style="margin: 0; font-size: 13px; font-weight: 700">{{rpDate}} · {{profileText}}</p>
-      <button type="button" onClick="{{openDoctor}}" style="min-height: 46px; border-radius: 14px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{docBtn}}</button>
+      <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tealtext)">{{rsWay2K}}</p>
+        <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{rsWay2H}}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink2)">{{rsWay2P}}</p>
+          <button type="button" onClick="{{openDoctor}}" style="min-height: 46px; border-radius: 14px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">{{docBtn}}</button>
+        </section>
+      <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tealtext)">{{rsWay3K}}</p>
+        <h2 style="margin: 0; font-size: 16px; font-weight: 800">{{rsWay3H}}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink2)">{{rsWay3P}}</p>
+        <button type="button" onClick="{{rpShareAct}}" style="min-height: 46px; border-radius: 14px; border: 1px solid {{accent}}; background: var(--card); color: var(--tealtext); font-size: 15px; font-weight: 800; cursor: pointer">{{t.rpShare}}</button>
+        </section>
         </sc-if>
       <sc-if value="{{rtDetails}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><label for="rp-name" style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted)">{{rpNameLbl}}</label>
@@ -1746,6 +1757,11 @@ button{font-family:inherit}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v6M12 16.5v.5"></path></svg>
         <p style="margin: 0; font-size: 13.5px; line-height: 1.45; color: #3D2A00"><strong style="font-weight: 800">{{nd.title}}</strong> {{nd.rp}}</p>
         </div>
+      <p style="margin: 0; font-size: 13px; font-weight: 700">{{rpDate}} · {{profileText}}</p>
+      <nav aria-label="{{jumpL}}" style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{rpJumps}}" as="jp" hint-placeholder-count="4"><button type="button" onClick="{{jp.go}}" style="min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer">{{jp.label}}</button></sc-for>
+        </nav>
+      <div id="rpv-sum" style="scroll-margin-top: 64px"></div>
       <sc-if value="{{sumHas}}" hint-placeholder-val="{{ true }}">
         <section aria-labelledby="sum-h" style="background: var(--card); border: 2px solid {{accent}}; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
           <h2 id="sum-h" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{sumH}}</h2>
@@ -1819,6 +1835,7 @@ button{font-family:inherit}
             </sc-if>
           </section>
         </sc-if>
+      <div id="rpv-chart" style="scroll-margin-top: 64px"></div>
       <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
         <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted)">{{rpChartH}}</h2>
         <sc-if value="{{rpChartOn}}" hint-placeholder-val="{{ false }}">
@@ -1828,6 +1845,7 @@ button{font-family:inherit}
           </sc-if>
         <sc-if value="{{rpChartOff}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 13px; color: var(--muted)">{{rpChartNone}}</p></sc-if>
         </section>
+      <sc-if value="{{rpSpotsOn}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted)">{{t.rpWhere}}</h2>
         <div style="display: flex; gap: 12px; align-items: flex-start">
           <ol style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px">
@@ -1836,15 +1854,20 @@ button{font-family:inherit}
           </div>
         <sc-if value="{{rpNoSpots}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: var(--muted)">{{t.rpNone}}</p></sc-if>
         </section>
+        </sc-if>
+      <sc-if value="{{rpSpotsOn}}" hint-placeholder-val="{{ false }}">
       <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted)">{{t.rpAnswers}}</h2>
         <dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 13px">
           <sc-for list="{{rpAnswers}}" as="an" hint-placeholder-count="5"><dt style="color: var(--muted)">{{an.k}}</dt><dd style="margin: 0; font-weight: 700">{{an.v}}</dd></sc-for>
           </dl>
         </section>
+        </sc-if>
+      <div id="rpv-diary" style="scroll-margin-top: 64px"></div>
       <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted)">{{t.rpDiary}}</h2>
         <sc-for list="{{rpDiary}}" as="rd" hint-placeholder-count="3"><p style="margin: 0; font-size: 13px"><strong>{{rd.date}}</strong> · {{rd.spot}} · {{rd.pain}}</p></sc-for>
         <sc-if value="{{rpNoDiary}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: var(--muted)">{{t.rpNone}}</p></sc-if>
         </section>
+      <div id="rpv-tx" style="scroll-margin-top: 64px"></div>
       <section style="background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted)">{{t.rpTx}}</h2>
         <sc-for list="{{rpTx}}" as="rt" hint-placeholder-count="2"><p style="margin: 0; font-size: 13px"><strong>{{rt.date}}</strong> · {{rt.what}} · {{rt.helped}}</p></sc-for>
         <sc-if value="{{rpNoTx}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: var(--muted)">{{t.rpNone}}</p></sc-if>
@@ -1852,12 +1875,14 @@ button{font-family:inherit}
       <p style="margin: 0; font-size: 11.5px; color: var(--muted)">{{t.rpFoot}}</p>
         </sc-if>
       </div>
+    <sc-if value="{{rtNotSend}}" hint-placeholder-val="{{ true }}">
     <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 12px 20px 22px; border-top: 1px solid var(--line2)">
       <button type="button" onClick="{{rpShareAct}}" style="min-height: 52px; border: 0; border-radius: 16px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">{{t.rpShare}}</button>
       <sc-if value="{{hasPrintLayout}}" hint-placeholder-val="{{ true }}">
         <a href="{{reportHref}}" style="align-self: center; min-height: 32px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: var(--tealtext)">{{t.rpPrint}}</a>
         </sc-if>
       </div>
+      </sc-if>
     </sc-if>
   <sc-if value="{{onResults}}" hint-placeholder-val="{{ false }}">
     <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px 12px 10px">
@@ -4025,6 +4050,7 @@ Object.assign(FR, {'Report sections': 'Sections du rapport', 'Send': 'Envoyer', 
 Object.assign(FR, {'Steps': 'Étapes', 'Mark the spot': 'Marquer l’endroit', 'Answer questions': 'Répondre aux questions', 'Your summary': 'Votre résumé', 'Learn the body: tap any muscle, bone or organ to see what it is. To log your pain, use Find pain.': 'Découvrez le corps : touchez un muscle, un os ou un organe pour savoir ce que c’est. Pour noter votre douleur, utilisez Trouver la douleur.', 'Tap exactly where it hurts. Spin the body to reach the back or sides, or pick an area from the list below.': 'Touchez exactement où ça fait mal. Faites tourner le corps pour atteindre le dos ou les côtés, ou choisissez une zone dans la liste ci-dessous.', 'Body controls': 'Commandes du corps', 'Show': 'Afficher', 'Turn the body': 'Tourner le corps', 'Jump to': 'Aller à', 'Your pain': 'Votre douleur', 'What affects it': 'Ce qui l’influence', 'Safety check': 'Vérification de sécurité', 'For your visit': 'Pour votre rendez-vous', 'When to get care': 'Quand consulter', 'Next steps': 'Prochaines étapes', 'Summary': 'Résumé', 'Causes to ask about': 'Causes à demander'});
 Object.assign(FR, {'Tap any part of the body to see what it is. Spin it first to reach the back or sides.': 'Touchez une partie du corps pour savoir ce que c’est. Faites-le tourner d’abord pour atteindre le dos ou les côtés.'});
 Object.assign(FR, {'Settings sections': 'Sections des réglages', 'You': 'Vous', 'Your data': 'Vos données', 'Help': 'Aide', 'About': 'À propos', 'Your profile, language, how PainMap looks, and accessibility.': 'Votre profil, la langue, l’apparence de PainMap et l’accessibilité.', 'Everything you enter stays on this phone. Back it up, move it to a new phone, or delete it here.': 'Tout ce que vous entrez reste sur ce téléphone. Sauvegardez-le, transférez-le sur un nouveau téléphone ou supprimez-le ici.', 'Report a problem, send an idea, or see the medical sources PainMap uses.': 'Signalez un problème, proposez une idée ou consultez les sources médicales de PainMap.', 'About PainMap, what’s new, and the privacy policy, terms and licences.': 'À propos de PainMap, les nouveautés, ainsi que la politique de confidentialité, les conditions et les licences.'});
+Object.assign(FR, {'Option 1 · Email it': 'Option 1 · Par courriel', 'Option 2 · At the appointment': 'Option 2 · Au rendez-vous', 'Option 3 · Save or print': 'Option 3 · Enregistrer ou imprimer', 'Show it on your phone': 'Le montrer sur votre téléphone', 'Opens the full report on your screen, ready to hand to your physio.': 'Ouvre le rapport complet à l’écran, prêt à remettre à votre physio.', 'Save or print a PDF': 'Enregistrer ou imprimer un PDF', 'Opens the report as a PDF you can print, save or attach yourself.': 'Ouvre le rapport en PDF pour l’imprimer, l’enregistrer ou le joindre vous-même.', 'Quick guide': 'Guide rapide', 'Three ways to share your report. Use whichever suits you.': 'Trois façons de partager votre rapport. Choisissez celle qui vous convient.'});
 Object.assign(FR, {'Pilot version': 'Version pilote', 'Pilot version:': 'Version pilote :', 'please report anything confusing to': 'signalez tout ce qui n’est pas clair à', 'Safety': 'Sécurité', 'Not medical advice': 'Pas un avis médical', 'Emergency': 'Urgence', 'Health advice': 'Conseils santé', 'Privacy': 'Confidentialité', 'Before you use PainMap': 'Avant d’utiliser PainMap', 'PainMap is not a diagnosis or medical advice.': 'PainMap n’est ni un diagnostic ni un avis médical.', 'For severe, sudden or worsening pain, see a health professional or call 811.': 'Pour une douleur intense, soudaine ou qui s’aggrave, consultez un professionnel de la santé ou composez le 811.', 'In an emergency, call 911.': 'En cas d’urgence, composez le 911.', 'PainMap helps you describe and track your pain. Only a doctor, nurse or physiotherapist can diagnose it.': 'PainMap vous aide à décrire et à suivre votre douleur. Seul un médecin, une infirmière ou un physiothérapeute peut la diagnostiquer.', 'What you enter stays on this phone. You can back it up or delete it in Settings.': 'Ce que vous entrez reste sur ce téléphone. Vous pouvez le sauvegarder ou le supprimer dans les Réglages.', 'This is a pilot version, so some things may change or not work yet.': 'Ceci est une version pilote : certaines choses peuvent changer ou ne pas encore fonctionner.', 'Read what PainMap collects (privacy)': 'Ce que PainMap recueille (confidentialité)', 'I understand': 'Je comprends', 'Continue': 'Continuer', 'Terms version': 'Version des conditions', 'Call 911 now': 'Composez le 911 maintenant', 'Call 811 today': 'Appelez le 811 aujourd’hui', 'You ticked a warning sign:': 'Vous avez coché un signe d’alerte :', 'This can be an emergency. Call 911 or go to the nearest emergency department now.': 'Cela peut être une urgence. Composez le 911 ou rendez-vous à l’urgence la plus proche maintenant.', 'This should be checked by a health professional today. Call 811 to talk to a nurse, or see a doctor.': 'Un professionnel de la santé devrait vérifier cela aujourd’hui. Appelez le 811 pour parler à une infirmière, ou consultez un médecin.', 'PainMap cannot check warning signs. Please get care before you keep tracking.': 'PainMap ne peut pas évaluer les signes d’alerte. Obtenez des soins avant de continuer le suivi.', 'Call 911': 'Composer le 911', 'Call 811 (health advice)': 'Appeler le 811 (conseils santé)', 'I understand. Go back': 'Je comprends. Retour', 'Restore from a backup': 'Restaurer une sauvegarde', 'Your data is only on this phone. Save a backup file before you switch phones or clear your browser, then restore it on the new phone.': 'Vos données sont seulement sur ce téléphone. Enregistrez une sauvegarde avant de changer de téléphone ou de vider votre navigateur, puis restaurez-la sur le nouveau téléphone.', 'That file is not a PainMap backup': 'Ce fichier n’est pas une sauvegarde PainMap', 'Backup restored': 'Sauvegarde restaurée', 'Backup file saved': 'Fichier de sauvegarde enregistré', 'Could not save a backup on this browser': 'Impossible d’enregistrer une sauvegarde dans ce navigateur', 'Back up my data (save a file)': 'Sauvegarder mes données (enregistrer un fichier)', 'This deletes everything PainMap has saved on this phone: your diary, spots, treatments, plans and settings. This can’t be undone.': 'Cela supprime tout ce que PainMap a enregistré sur ce téléphone : journal, points, traitements, plans et réglages. C’est irréversible.', 'Chest pain': 'Douleur à la poitrine', 'I agree to PainMap storing my name, email and province to contact me about early access (required)': 'J’accepte que PainMap conserve mon prénom, mon courriel et ma province pour me contacter au sujet de l’accès anticipé (obligatoire)', 'If you’re under 18, ask a parent before signing up.': 'Si vous avez moins de 18 ans, demandez à un parent avant de vous inscrire.', 'We only use your details to email you about PainMap. Unsubscribe any time.': 'Nous utilisons vos renseignements seulement pour vous écrire au sujet de PainMap. Désabonnement en tout temps.', 'What we collect and how to delete it': 'Ce que nous recueillons et comment le supprimer', 'Created by the patient using PainMap. Not a diagnosis. Review with your health professional.': 'Créé par le patient avec PainMap. Pas un diagnostic. À revoir avec votre professionnel de la santé.'});
 Object.assign(FR, {'I’m 18 or older': 'J’ai 18 ans ou plus', 'I’m a health professional testing PainMap. I won’t use it with patients yet.': 'Je suis un professionnel de la santé qui teste PainMap. Je ne l’utiliserai pas encore avec des patients.', 'During this first pilot phase, PainMap is only for clinicians testing it themselves. Patients come later, once a clinician has checked the content.': 'Pendant cette première phase pilote, PainMap est réservé aux cliniciens qui le testent eux-mêmes. Les patients viendront plus tard, une fois le contenu vérifié par un clinicien.', 'During the pilot, PainMap is for adults 18 and over': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus', 'I’m 18 or older (required)': 'J’ai 18 ans ou plus (obligatoire)', 'During the pilot, you must be 18 or older.': 'Pendant le projet pilote, vous devez avoir 18 ans ou plus.', 'During the pilot, PainMap is only for adults 18 and over. We do not knowingly collect information from anyone under 18.': 'Pendant le projet pilote, PainMap est réservé aux adultes de 18 ans et plus. Nous ne recueillons pas sciemment de renseignements sur des personnes de moins de 18 ans.'});
 Object.assign(FR, {'Pain spots, answers, diary, load and symptom logs: saved on this phone only, to show your history and build your report.': 'Points de douleur, réponses, journal, charge et symptômes : enregistrés sur ce téléphone seulement, pour montrer votre historique et créer votre rapport.', 'Age and gender: saved on this phone only, to set up the body map.': 'Âge et genre : enregistrés sur ce téléphone seulement, pour adapter le corps.', 'Only the waitlist form sends anything to us: your first name, email and province, if you fill it in.': 'Seul le formulaire de la liste d’attente nous envoie quelque chose : votre prénom, votre courriel et votre province, si vous le remplissez.', 'Never collected: your location, contacts or photos. No usage stats, no advertising trackers. Never sold.': 'Jamais recueillis : votre position, vos contacts ou vos photos. Aucune statistique d’utilisation, aucun traceur publicitaire. Jamais vendus.', 'Your data stays on your phone. We never sell it.': 'Vos données restent sur votre téléphone. Nous ne les vendons jamais.', 'Read the full privacy page': 'Lire la page de confidentialité complète', 'Privacy': 'Confidentialité', 'Terms': 'Conditions', 'Read the full terms of use': 'Lire les conditions d’utilisation complètes'});
@@ -6067,7 +6093,7 @@ class Component extends DCLogic {
     const tab = s.reportTab || 'send';
     const open = (id) => () => { this.setState({ reportTab: id }); requestAnimationFrame(() => { const el = document.getElementById('rp-scroll'); if (el) el.scrollTop = 0; }); };
     const INTRO = {
-      send: 'Send your report to your physio, or show it on your phone at the appointment.',
+      send: 'Three ways to share your report. Use whichever suits you.',
       details: 'What goes on your report: your name, how long you’ve had the pain, and your question.',
       preview: 'What your report shows. It updates as you log.',
     };
@@ -6076,7 +6102,11 @@ class Component extends DCLogic {
       rtTabs: [['send', 'Send'], ['details', 'Details'], ['preview', 'Preview']].map((t) => { const on = tab === t[0];
         return { id: 'rt-' + t[0], label: T(t[1]), sel: on ? 'true' : 'false', bg: on ? accent : 'var(--card)', fg: on ? '#FFFFFF' : 'var(--ink)', border: on ? '2px solid ' + accent : '1px solid var(--line)', pick: open(t[0]) }; }),
       rtIntro: T(INTRO[tab]),
-      rtSend: tab === 'send', rtDetails: tab === 'details', rtPreview: tab === 'preview',
+      rtSend: tab === 'send', rtDetails: tab === 'details', rtPreview: tab === 'preview', rtNotSend: tab !== 'send',
+      rsWay1K: T('Option 1 · Email it'), rsWay2K: T('Option 2 · At the appointment'), rsWay3K: T('Option 3 · Save or print'),
+      rsWay2H: T('Show it on your phone'), rsWay2P: T('Opens the full report on your screen, ready to hand to your physio.'),
+      rsWay3H: T('Save or print a PDF'), rsWay3P: T('Opens the report as a PDF you can print, save or attach yourself.'),
+      rpJumps: [['rpv-sum', 'Quick guide'], ['rpv-chart', 'Pain over time'], ['rpv-diary', 'Check-ins'], ['rpv-tx', 'Treatments']].map((j) => ({ label: T(j[1]), go: () => { const el = document.getElementById(j[0]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })),
     };
   }
   diaryTabVals(s, accent) {
@@ -6766,7 +6796,8 @@ class Component extends DCLogic {
     if (spanDays >= 2) painRows.push([T('Trend'), steady ? T('Steady at') + ' ' + firstP + '/10 ' + T('for') + ' ' + spanDays + ' ' + T('days') : firstP + ' → ' + lastE.pain + ' ' + T('over') + ' ' + spanDays + ' ' + T('days')]);
     const histRows = [causeTxt ? [T('Condition'), causeTxt] : null, firstE ? [T('First check-in'), firstE.date] : null, focus.length ? [T('Check-ins'), String(focus.length)] : null, s.age ? [T('Age'), String(s.age)] : null].filter(Boolean);
     const actRows = acts.map((x) => [T(x), actCount[x] + ' ' + T(actCount[x] === 1 ? 'day' : 'days')]).concat(restWeek != null ? [[T('Rest days'), restWeek + ' ' + T('last week')]] : []);
-    const txRows = s.treatments.filter((t) => both.indexOf(t.spot) >= 0 && t.what !== 'None').slice(-6).reverse().map((t) => [T(t.what), (t.helped ? helpWord(t.helped) : '') + (reliefOf(t.relief) ? (t.helped ? ' · ' : '') + T(reliefOf(t.relief)[1]).toLowerCase() : '')]);
+    const txRows = s.treatments.filter((t) => both.indexOf(t.spot) >= 0 && t.what !== 'None').slice(-6).reverse().map((t) => { const strength = /^Strength:\s*/i.test(t.what); const v = (t.helped ? helpWord(t.helped) : '') + (reliefOf(t.relief) ? (t.helped ? ' · ' : '') + T(reliefOf(t.relief)[1]).toLowerCase() : '');
+      return [T(t.what).replace(/^(Strength|Renforcement)\s*:\s*/i, ''), v || (strength ? T('Strength') : '—')]; });
     const qgCards = [
       { h: T('Pain'), rows: painRows }, { h: T('History'), rows: histRows },
       { h: T('Activity load (last 2 weeks)'), rows: actRows }, { h: T('Tried so far'), rows: txRows }
@@ -6940,7 +6971,7 @@ class Component extends DCLogic {
       rpPins: front.map((p) => ({ n: spots.indexOf(p) + 1, left: r2(p.x * 0.48 - 8), top: r2(p.y * 0.48 - 8) })),
       rpHasSpots: spots.length > 0,
       rpSpots: spots.map((p) => ({ label: T(p.label), layer: T(p.layer), view: sideWord(p.view) })),
-      rpNoSpots: spots.length === 0,
+      rpNoSpots: spots.length === 0, rpSpotsOn: spots.length > 0,
       rpAnswers: [
         [T('Pain now'), a.pain + ' / 10'],
         [T('Feels like'), s.feels.map((id) => T((FEELS.find((f) => f.id === id) || {}).label || '')).join(', ') || T('Not answered')],
